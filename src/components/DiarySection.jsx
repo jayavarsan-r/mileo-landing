@@ -5,30 +5,27 @@ const CHIPS = [
     date: 'APR 14, 2022 · 6:43 AM',
     route: 'Coorg Circuit',
     sub: '247 km · part of your story forever',
-    cls: 'chip-tl', delay: 0.15,
-  },
-  {
-    date: 'FIRST EXPLORED ROAD ↗',
-    route: 'Your milestone',
-    sub: 'The moment your world started opening up',
-    cls: 'chip-tr', delay: 0.30,
   },
   {
     date: 'YOUR LONGEST JOURNEY',
     route: '847 km',
     sub: 'Still your personal best',
-    cls: 'chip-bl', delay: 0.50,
+  },
+  {
+    date: 'FIRST EXPLORED ROAD ↗',
+    route: 'Your milestone',
+    sub: 'The moment your world started opening up',
   },
 ]
 
 const CLAIMS = [
-  { label: 'Record',  desc: 'Every road, every place — captured automatically as you move through your world.' },
-  { label: 'Discover', desc: 'New places light up the moment you arrive. Part of your map forever.' },
-  { label: 'Relive', desc: "Go back to any journey, any road, any memory — anytime." },
+  { n: '01', label: 'Record',  desc: 'Every road, every place — captured automatically as you move through your world.' },
+  { n: '02', label: 'Discover', desc: 'New places light up the moment you arrive. Part of your map forever.' },
+  { n: '03', label: 'Relive', desc: 'Go back to any journey, any road, any memory — anytime.' },
 ]
 
 export default function DiarySection() {
-  const [phoneOuter, phoneInner] = useParallax(-0.12)
+  const [stageRef, phoneRef] = useParallax(-0.08)
 
   return (
     <section className="ds-wrap">
@@ -46,37 +43,41 @@ export default function DiarySection() {
         </p>
       </div>
 
-      {/* ── iPhone + memory chips ── */}
-      <div ref={phoneOuter} className="ds-phone-wrap" data-animate data-delay="1">
-        <div className="ds-phone-glow" aria-hidden="true"/>
+      {/* ── Stage: chips (left) + phone (right) ── */}
+      <div ref={stageRef} className="ds-stage" data-animate data-delay="1">
 
-        {CHIPS.map(c => (
-          <div
-            key={c.cls}
-            className={`ds-chip ${c.cls}`}
-            style={{ animationDelay: `${c.delay}s` }}
-          >
-            <span className="ds-chip-date">{c.date}</span>
-            <span className="ds-chip-route">{c.route}</span>
-            <span className="ds-chip-sub">{c.sub}</span>
-          </div>
-        ))}
+        {/* Left: stacked memory chips */}
+        <div className="ds-chips-col">
+          {CHIPS.map((c, i) => (
+            <div key={i} className="ds-chip-card" style={{ animationDelay: `${i * 0.18 + 0.12}s` }}>
+              <span className="ds-chip-date">{c.date}</span>
+              <span className="ds-chip-route">{c.route}</span>
+              <span className="ds-chip-sub">{c.sub}</span>
+            </div>
+          ))}
+        </div>
 
-        <div ref={phoneInner} className="ds-phone-inner">
-          <div className="ds-phone-frame">
+        {/* Right: phone */}
+        <div className="ds-phone-col">
+          <div className="ds-phone-glow" aria-hidden="true"/>
+          <div ref={phoneRef} className="ds-phone-frame">
             <video
               src="/video/iphone_map.mp4"
               autoPlay loop muted playsInline
               className="ds-phone-video"
             />
+            <div className="ds-phone-fade" aria-hidden="true"/>
           </div>
+          <p className="ds-phone-label">Every ride. Saved forever.</p>
         </div>
-        <div className="ds-phone-label">Every ride. Saved forever.</div>
+
       </div>
 
+      {/* ── Claims ── */}
       <div className="ds-claims" data-animate data-delay="2">
         {CLAIMS.map(c => (
-          <div key={c.label} className="ds-claim">
+          <div key={c.n} className="ds-claim">
+            <span className="ds-claim-n">{c.n}</span>
             <span className="ds-claim-label">{c.label}</span>
             <span className="ds-claim-desc">{c.desc}</span>
           </div>

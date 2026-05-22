@@ -5,6 +5,7 @@ import EditorialBreak from '../components/EditorialBreak'
 import StatsStrip from '../components/StatsStrip'
 import DiarySection from '../components/DiarySection'
 import RoadTypoSection from '../components/RoadTypoSection'
+import ForgottenRides from '../components/ForgottenRides'
 import FeatureBento from '../components/FeatureBento'
 import HowItWorks from '../components/HowItWorks'
 import Marquee from '../components/Marquee'
@@ -41,6 +42,7 @@ export default function LandingPage() {
         <div data-section-enter><StatsStrip /></div>
         <div data-section-enter><DiarySection /></div>
         <RoadTypoSection />
+        <div data-section-enter><ForgottenRides /></div>
         <div data-section-enter><FeatureBento /></div>
         <div data-section-enter><HowItWorks /></div>
         <div data-section-enter><Marquee /></div>

@@ -43,38 +43,38 @@ export default function ScrollVideoHero({ onCTAClick }) {
   const vidContrast   = lerp(1.08, 1.5,  p01(progress, 0, 0.82))
 
   // Grain intensifies
-  const grainO = lerp(0.06, 0.24, p01(progress, 0, 1))
+  const grainO = lerp(0.06, 0.22, p01(progress, 0, 1))
 
   // Extra vignette darkens toward final beat
   const vignetteExtra = lerp(0, 0.55, p01(progress, 0.55, 1.0))
 
-  // Corner labels
-  const cornerO = progress < 0.72 ? 1 : Math.max(0, 1 - p01(progress, 0.72, 0.83))
-
-  // gr2 route poster: gray → yellow transition driven by scroll
-  const imgGrayO  = lerp(0.20, 0.06, p01(progress, 0, 1))
+  // gr2 route poster: gray → yellow transition
+  const imgGrayO   = lerp(0.20, 0.06, p01(progress, 0, 1))
   const imgYellowO = lerp(0, 0.58, p01(progress, 0, 1))
+
+  // ── Intro state (progress 0 → 0.07) ─────────────────────────────
+  const introO = Math.max(0, 1 - p01(progress, 0.00, 0.07))
+  const introY = lerp(0, -24, p01(progress, 0.00, 0.07))
 
   // ── Beats ────────────────────────────────────────────────────────
   // Beat 1: Left stat 847 KM  (0.08 → 0.42)
   const b1o = progress < 0.08 ? 0 : progress < 0.17 ? p01(progress, 0.08, 0.17) : progress < 0.33 ? 1 : Math.max(0, 1 - p01(progress, 0.33, 0.42))
   const b1x = lerp(-52, 0, p01(progress, 0.08, 0.21))
+  const b1y = lerp(28, 0, p01(progress, 0.08, 0.22))
 
   // Beat 2: Right stat 09 Districts  (0.38 → 0.66)
   const b2o = progress < 0.38 ? 0 : progress < 0.46 ? p01(progress, 0.38, 0.46) : progress < 0.57 ? 1 : Math.max(0, 1 - p01(progress, 0.57, 0.66))
   const b2x = lerp(52, 0, p01(progress, 0.38, 0.51))
+  const b2y = lerp(28, 0, p01(progress, 0.38, 0.52))
 
   // Beat 3: Center statement  (0.62 → 0.82)
   const b3o = progress < 0.62 ? 0 : progress < 0.69 ? p01(progress, 0.62, 0.69) : progress < 0.76 ? 1 : Math.max(0, 1 - p01(progress, 0.76, 0.82))
-  const b3y = lerp(30, 0, p01(progress, 0.62, 0.71))
+  const b3y = lerp(36, 0, p01(progress, 0.62, 0.71))
 
-  // Beat 4: Final "ROADCLAIM" — enlarges massively and takes you in  (0.80 → 1.0)
+  // Beat 4: ROADCLAIM editorial zoom (0.80 → 1.0) — scale capped at 2.2 so it doesn't fill screen
   const b4o = progress < 0.80 ? 0 : progress < 0.87 ? p01(progress, 0.80, 0.87) : 1
-  const b4s = lerp(0.88, 5.2, p01(progress, 0.80, 1.0))
+  const b4s = lerp(0.90, 2.2, p01(progress, 0.80, 1.0))
   const ctaO = progress < 0.92 ? 0 : p01(progress, 0.92, 0.98)
-
-  // Exit: black overlay fades in — "entering" the site
-  const exitO = progress < 0.93 ? 0 : p01(progress, 0.93, 1.0)
 
   return (
     <div ref={containerRef} style={{ height: '820vh', position: 'relative' }}>
@@ -104,24 +104,25 @@ export default function ScrollVideoHero({ onCTAClick }) {
         {/* ── Vignette ── */}
         <div className="cine-vignette" style={{ '--vx': vignetteExtra }} aria-hidden="true"/>
 
-        {/* ── Corner labels (route poster style) ── */}
-        <div className="cine-corner cine-tl" style={{ opacity: cornerO }}>
-          <span className="cine-logo">ROADCLAIM</span>
-          <span className="cine-logo-dot"/>
-        </div>
-        <div className="cine-corner cine-tr" style={{ opacity: cornerO }}>GPS TRACKED</div>
-        <div className="cine-corner cine-bl" style={{ opacity: cornerO }}>
-          <span>WORLDWIDE</span>
-          <span>BETA LAUNCH 2025</span>
-        </div>
-        <div className="cine-corner cine-br" style={{ opacity: cornerO }}>
-          <span>2025</span>
-          <span>BETA</span>
+        {/* ════════ INTRO — visible at scroll start ════════ */}
+        <div className="cine-intro"
+          style={{ opacity: introO, transform: `translateY(${introY}px)` }}
+          aria-hidden={introO < 0.05}>
+          <div className="ci-eyebrow">
+            <span className="ci-dot" />
+            MILEO
+          </div>
+          <h1 className="ci-headline">
+            Every road.<br />
+            <span className="ci-acc">Your story.</span>
+          </h1>
+          <p className="ci-sub">Scroll to explore your world.</p>
+          <div className="ci-arrow" aria-hidden="true">↓</div>
         </div>
 
         {/* ════════ BEAT 1 — MEMORY / DOCUMENTATION ════════ */}
         <div className="cine-beat cine-stat-l"
-          style={{ opacity: b1o, transform: `translateY(-50%) translateX(${b1x}px)`, willChange: 'transform,opacity' }}>
+          style={{ opacity: b1o, transform: `translateY(calc(-50% + ${b1y}px)) translateX(${b1x}px)`, willChange: 'transform,opacity' }}>
           <span className="cine-big-num">847</span>
           <span className="cine-unit-acc">KM DOCUMENTED</span>
           <span className="cine-unit-dim">ACROSS 23 RIDES · OVER 3 YEARS</span>
@@ -129,13 +130,13 @@ export default function ScrollVideoHero({ onCTAClick }) {
 
         {/* ════════ BEAT 2 — ROADS + TERRITORIES ════════ */}
         <div className="cine-beat cine-stat-r"
-          style={{ opacity: b2o, transform: `translateY(-50%) translateX(${b2x}px)`, willChange: 'transform,opacity' }}>
+          style={{ opacity: b2o, transform: `translateY(calc(-50% + ${b2y}px)) translateX(${b2x}px)`, willChange: 'transform,opacity' }}>
           <span className="cine-big-num">09</span>
           <span className="cine-unit-acc">TERRITORIES</span>
           <span className="cine-unit-dim">ROADS + DISTRICTS CLAIMED</span>
         </div>
 
-        {/* ════════ BEAT 3 — ROADS AND TERRITORIES, EMOTIONAL ════════ */}
+        {/* ════════ BEAT 3 — EMOTIONAL STATEMENT ════════ */}
         <div className="cine-beat cine-stmt"
           style={{ opacity: b3o, transform: `translate(-50%, calc(-50% + ${b3y}px))` }}>
           <span className="cine-stmt-l">EVERY ROAD.</span>
@@ -144,11 +145,12 @@ export default function ScrollVideoHero({ onCTAClick }) {
           <span className="cine-stmt-sub">Document every ride. Claim what you cross. Keep it all.</span>
         </div>
 
-        {/* ════════ BEAT 4 — ROADCLAIM (enlarges into site) ════════ */}
+        {/* ════════ BEAT 4 — ROADCLAIM editorial zoom ════════ */}
         <div className="cine-beat cine-final-beat"
           style={{ opacity: b4o, transform: `translate(-50%, -50%) scale(${b4s})`, willChange: 'transform,opacity' }}>
-          <span className="cine-final-l">ROAD</span>
-          <span className="cine-final-l cine-acc-text">CLAIM</span>
+          <span className="cine-final-road">ROAD</span>
+          <div className="cine-final-divider" aria-hidden="true" />
+          <span className="cine-final-claim">CLAIM</span>
           <div className="cine-final-sub" style={{ opacity: ctaO }}>
             <p>Your territory. Your identity. Your road.</p>
             <button className="cine-cta-btn"
@@ -157,9 +159,6 @@ export default function ScrollVideoHero({ onCTAClick }) {
             </button>
           </div>
         </div>
-
-        {/* ── Exit to website ── */}
-        <div className="cine-exit-overlay" style={{ opacity: exitO }} aria-hidden="true"/>
 
         {/* ── Progress bar ── */}
         <div className="cine-bar" aria-hidden="true">
