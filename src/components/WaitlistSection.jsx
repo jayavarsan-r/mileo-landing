@@ -1,74 +1,117 @@
 import { useState } from 'react'
 import { addToWaitlist, trackClick } from '../lib/supabase'
 
+const PERKS = [
+  'Free Pro for life',
+  '1,000 founding rider spots',
+  'Priority early access at launch',
+  'Your name in launch credits',
+]
+
 export default function WaitlistSection() {
-  const [email, setEmail] = useState('')
-  const [state, setState] = useState('idle')
-  const [err, setErr] = useState('')
+  const [email, setEmail]       = useState('')
+  const [state, setState]       = useState('idle')
+  const [err, setErr]           = useState('')
+  const [focused, setFocused]   = useState(false)
   const alreadyIn = localStorage.getItem('rc_wl') === '1'
+
+  const domain = email.includes('@') ? email.split('@')[1] : null
 
   const submit = async (e) => {
     e.preventDefault()
-    if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) { setErr('Please enter a valid email address.'); return }
-    setState('loading')
-    setErr('')
+    if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) { setErr('Enter a valid email address.'); return }
+    setState('loading'); setErr('')
     trackClick('waitlist_submit')
     const res = await addToWaitlist(email.trim().toLowerCase())
     if (res.success) { setState('success'); localStorage.setItem('rc_wl', '1') }
-    else { setState('error'); setErr(res.error || 'Something went wrong. Please try again.') }
+    else { setState('error'); setErr(res.error || 'Something went wrong. Try again.') }
+  }
+
+  if (state === 'success' || alreadyIn) {
+    return (
+      <section className="wl2-wrap" id="waitlist">
+        <div className="wl2-claimed" data-animate>
+          <span className="wl2-claimed-tag">Claim registered · Worldwide</span>
+          <h2 className="wl2-claimed-h">You're<br/><span className="wl2-claimed-acc">in.</span></h2>
+          <p className="wl2-claimed-sub">
+            We'll reach out the moment RoadClaim launches in your area.<br/>
+            Your founding spot is reserved.
+          </p>
+          <div className="wl2-claimed-badge">
+            <span className="wcb-label">FOUNDING RIDER</span>
+            <span className="wcb-brand">ROADCLAIM · BETA 2025</span>
+          </div>
+        </div>
+      </section>
+    )
   }
 
   return (
-    <section className="wl-wrap" id="waitlist">
-      <div className="wl-inner">
-        <div className="wl-tag" data-animate>
-          <span className="wl-dot" />
-          Early Access
+    <section className="wl2-wrap" id="waitlist">
+      <div className="wl2-inner">
+
+        {/* ── Left: statement ── */}
+        <div className="wl2-left" data-animate>
+          <p className="wl2-eyebrow">Founding Riders · 1,000 spots</p>
+          <h2 className="wl2-h">
+            Claim<br/>
+            your<br/>
+            <span className="wl2-acc">world.</span>
+          </h2>
+          <ul className="wl2-perks">
+            {PERKS.map((p, i) => (
+              <li key={i} className="wl2-perk" style={{ '--pi': i }}>
+                <span className="wl2-arrow">→</span>{p}
+              </li>
+            ))}
+          </ul>
+          <p className="wl2-note">No spam. No noise. Just your spot.</p>
         </div>
 
-        <h2 className="wl-h" data-animate data-delay="1">
-          Start documenting<br/>your India.
-        </h2>
+        {/* ── Right: interactive form ── */}
+        <div className="wl2-right" data-animate data-delay="2">
+          <form className={`wl2-form${focused ? ' wl2-form--on' : ''}`} onSubmit={submit} noValidate>
 
-        <p className="wl-sub" data-animate data-delay="2">
-          Every road you ride. Every territory you cross. A growing library of every
-          place you've ever been — claimed, documented, yours forever.
-          RoadClaim launches in South India first.
-        </p>
+            <div className="wl2-field">
+              <span className="wl2-cursor">›</span>
+              <input
+                className="wl2-input"
+                type="email"
+                placeholder="your@email.com"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                onFocus={() => setFocused(true)}
+                onBlur={() => setFocused(false)}
+                disabled={state === 'loading'}
+                autoComplete="email"
+              />
+              {domain && <span className="wl2-domain">.{domain.split('.')[0]}</span>}
+            </div>
 
-        <div className="wl-perks" data-animate data-delay="3">
-          <span className="wl-perk">1,000 Founding Rider spots</span>
-          <span className="wl-perk">Free Pro for life</span>
-          <span className="wl-perk">South India first</span>
-        </div>
+            {err && <p className="wl2-err">{err}</p>}
 
-        {state === 'success' || alreadyIn ? (
-          <div className="wl-success" data-animate>
-            You are in. We will reach out when RoadClaim launches in your area.
-          </div>
-        ) : (
-          <form className="wl-form" onSubmit={submit} noValidate data-animate data-delay="4">
-            <input
-              className="wl-input"
-              type="email"
-              placeholder="Your email address"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              disabled={state === 'loading'}
-            />
             <button
-              className="wl-btn"
+              className={`wl2-btn${state === 'loading' ? ' wl2-btn--loading' : ''}`}
               type="submit"
               disabled={state === 'loading'}
-              onClick={() => trackClick('waitlist_cta_click')}
             >
-              {state === 'loading' ? 'Joining...' : 'Join the Waitlist'}
+              {state === 'loading'
+                ? <><span className="wl2-btn-spinner"/>Claiming...</>
+                : domain
+                  ? `Claim your territory →`
+                  : 'Claim your territory →'}
             </button>
-          </form>
-        )}
 
-        {err && <p className="wl-error">{err}</p>}
-        <p className="wl-privacy" data-animate>No spam. No notifications until launch. Just your spot.</p>
+            <div className="wl2-meta">
+              <span>ROADCLAIM</span>
+              <span>·</span>
+              <span>BETA 2025</span>
+              <span>·</span>
+              <span>WORLDWIDE</span>
+            </div>
+          </form>
+        </div>
+
       </div>
     </section>
   )

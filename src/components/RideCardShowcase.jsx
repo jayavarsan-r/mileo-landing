@@ -49,7 +49,7 @@ function RideCard() {
 
       {/* Territories */}
       <div className="ride-card-territories">
-        <div className="ride-card-coverage">Added 2.1% to Karnataka coverage</div>
+        <div className="ride-card-coverage">Added 2.1% to your territory coverage</div>
         <div className="ride-card-pills">
           <span className="territory-pill">Kodagu</span>
           <span className="territory-pill">Hassan</span>

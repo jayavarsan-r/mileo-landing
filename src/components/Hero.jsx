@@ -3,7 +3,7 @@ import { trackClick } from '../lib/supabase'
 
 const TICKER_MESSAGES = [
   'Ravi just claimed Kodagu District — 14 new roads',
-  "Priya's Karnataka coverage crossed 30%",
+  "Priya's territory coverage crossed 30%",
   'Arjun completed the Coorg Circuit — 847 km',
   'Meera claimed an Uncharted territory in Arunachal Pradesh',
 ]
@@ -66,7 +66,7 @@ function PhoneMockup() {
           <div className="phone-stat-divider" />
           <div className="phone-stat">
             <span className="phone-stat-value">5.8%</span>
-            <span className="phone-stat-label">India</span>
+            <span className="phone-stat-label">World</span>
           </div>
         </div>
       </div>

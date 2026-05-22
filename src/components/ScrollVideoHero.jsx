@@ -51,15 +51,9 @@ export default function ScrollVideoHero({ onCTAClick }) {
   // Corner labels
   const cornerO = progress < 0.72 ? 1 : Math.max(0, 1 - p01(progress, 0.72, 0.83))
 
-  // Route fills start→destination: right-bottom to upper-left
-  const routePct = p01(progress, 0.06, 0.68)
-
-  // gr2 image overlay (memory flash during territory phase)
-  const imgFlash = progress < 0.16 ? 0
-    : progress < 0.24 ? p01(progress, 0.16, 0.24) * 0.26
-    : progress < 0.44 ? 0.26
-    : progress < 0.54 ? lerp(0.26, 0, p01(progress, 0.44, 0.54))
-    : 0
+  // gr2 route poster: gray → yellow transition driven by scroll
+  const imgGrayO  = lerp(0.20, 0.06, p01(progress, 0, 1))
+  const imgYellowO = lerp(0, 0.58, p01(progress, 0, 1))
 
   // ── Beats ────────────────────────────────────────────────────────
   // Beat 1: Left stat 847 KM  (0.08 → 0.42)
@@ -97,9 +91,12 @@ export default function ScrollVideoHero({ onCTAClick }) {
         />
         {!videoReady && <div className="cine-fallback"/>}
 
-        {/* ── gr2 route poster flash ── */}
+        {/* ── gr2 route poster: gray base ── */}
         <img src="/images/gr2.jpg" className="cine-img-flash"
-          style={{ opacity: imgFlash }} alt="" aria-hidden="true"/>
+          style={{ opacity: imgGrayO }} alt="" aria-hidden="true"/>
+        {/* ── gr2 route poster: yellow overlay (screen blend) ── */}
+        <img src="/images/gr2.jpg" className="cine-img-flash cine-img-yellow"
+          style={{ opacity: imgYellowO }} alt="" aria-hidden="true"/>
 
         {/* ── Film grain ── */}
         <div className="cine-grain" style={{ opacity: grainO }} aria-hidden="true"/>
@@ -114,53 +111,20 @@ export default function ScrollVideoHero({ onCTAClick }) {
         </div>
         <div className="cine-corner cine-tr" style={{ opacity: cornerO }}>GPS TRACKED</div>
         <div className="cine-corner cine-bl" style={{ opacity: cornerO }}>
-          <span>KARNATAKA, INDIA</span>
-          <span>SOUTH INDIA LAUNCH</span>
+          <span>WORLDWIDE</span>
+          <span>BETA LAUNCH 2025</span>
         </div>
         <div className="cine-corner cine-br" style={{ opacity: cornerO }}>
           <span>2025</span>
           <span>BETA</span>
         </div>
 
-        {/* ── Route line: traces the road in the video, fills from START upward ── */}
-        <svg className="cine-route-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {/* Ghost: shows the full road ahead — fills with yellow as you scroll */}
-          <path
-            d="M 51,97 C 50,85 48,73 47,60 C 46,50 45,41 44,32 C 44,24 44,16 45,9 C 45,7 46,5 46,3"
-            fill="none" stroke="rgba(212,200,74,0.20)" strokeWidth="0.65" strokeLinecap="round"
-          />
-          {/* Animated fill — same exact path, covers the ghost with yellow */}
-          <path
-            d="M 51,97 C 50,85 48,73 47,60 C 46,50 45,41 44,32 C 44,24 44,16 45,9 C 45,7 46,5 46,3"
-            fill="none"
-            stroke="var(--cine-acc)"
-            strokeWidth="0.8"
-            strokeLinecap="round"
-            strokeDasharray="300"
-            strokeDashoffset={300 * (1 - routePct)}
-            style={{ transition: 'stroke-dashoffset 0.05s linear' }}
-          />
-          {/* START marker at bike position */}
-          <circle cx="51" cy="97" r="1.5" fill="var(--cine-acc)"/>
-          <circle cx="51" cy="97" r="3.2" fill="none" stroke="var(--cine-acc)" strokeWidth="0.45" opacity="0.38"/>
-          {routePct > 0.02 && (
-            <text x="53.5" y="99.5" fill="var(--cine-acc)" fontSize="2.5" fontFamily="monospace" letterSpacing="0.15">START</text>
-          )}
-          {/* Destination flag when route nearly complete */}
-          {routePct > 0.88 && <>
-            <rect x="43"   y="0.5" width="2.4" height="2.4" fill="var(--cine-acc)"/>
-            <rect x="45.4" y="0.5" width="2.4" height="2.4" fill="rgba(255,255,255,0.22)"/>
-            <rect x="43"   y="2.9" width="2.4" height="2.4" fill="rgba(255,255,255,0.22)"/>
-            <rect x="45.4" y="2.9" width="2.4" height="2.4" fill="var(--cine-acc)"/>
-          </>}
-        </svg>
-
         {/* ════════ BEAT 1 — MEMORY / DOCUMENTATION ════════ */}
         <div className="cine-beat cine-stat-l"
           style={{ opacity: b1o, transform: `translateY(-50%) translateX(${b1x}px)`, willChange: 'transform,opacity' }}>
           <span className="cine-big-num">847</span>
           <span className="cine-unit-acc">KM DOCUMENTED</span>
-          <span className="cine-unit-dim">ACROSS 23 RIDES · KARNATAKA</span>
+          <span className="cine-unit-dim">ACROSS 23 RIDES · WORLDWIDE</span>
         </div>
 
         {/* ════════ BEAT 2 — ROADS + TERRITORIES ════════ */}

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
 const STATS = [
-  { end: 739, suffix: '', label: 'Claimable Districts Across India', mono: true },
-  { end: 6, suffix: ' M+', label: 'Kilometres of Road to Explore', mono: true },
+  { end: 3500, suffix: '+', label: 'Claimable Territories Worldwide', mono: true },
+  { end: 60, suffix: ' M+', label: 'Kilometres of Road to Explore', mono: true },
   { end: 0, suffix: '', label: 'Direct Competitors in This Space', mono: true },
   { display: 'Forever', label: 'Your exploration data is yours', mono: false },
 ]

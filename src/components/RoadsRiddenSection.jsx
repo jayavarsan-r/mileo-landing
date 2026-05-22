@@ -126,7 +126,7 @@ export default function RoadsRiddenSection() {
 
             {/* coverage badge */}
             <rect x="310" y="430" width="180" height="38" rx="8" fill="#0B0E11" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
-            <text x="400" y="453" textAnchor="middle" fill="rgba(255,255,255,0.9)" fontFamily="monospace" fontSize="11">31.4% of Karnataka roads ridden</text>
+            <text x="400" y="453" textAnchor="middle" fill="rgba(255,255,255,0.9)" fontFamily="monospace" fontSize="11">31.4% of local roads ridden</text>
           </svg>
         </div>
       </div>

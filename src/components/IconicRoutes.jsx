@@ -18,7 +18,7 @@ export default function IconicRoutes() {
         <div className="routes-head">
           <p className="routes-tag" data-animate>Iconic Routes</p>
           <h2 className="routes-h" data-animate data-delay="1">
-            South India. Every ghat. Every circuit.
+            Every road. Every territory. Every circuit.
           </h2>
         </div>
         <div className="routes-strip">

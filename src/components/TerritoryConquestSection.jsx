@@ -48,7 +48,7 @@ export default function TerritoryConquestSection() {
             </div>
             <div>
               <div className="conquest-toast-title">New territory claimed</div>
-              <div className="conquest-toast-sub">Kodagu District · Karnataka</div>
+              <div className="conquest-toast-sub">Mountain District · Worldwide</div>
             </div>
           </div>
         </div>
