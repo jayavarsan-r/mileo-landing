@@ -1,17 +1,16 @@
-// ── RoadClaim Waitlist → Google Sheets ───────────────────────────────────────
+// ── Mileo Waitlist → Google Sheets ───────────────────────────────────────
 // Paste this entire file into Google Apps Script (script.google.com),
 // then deploy as a Web App (Execute as: Me, Access: Anyone).
-// Copy the /exec URL into Supabase Edge Function secrets as SHEETS_WEBHOOK_URL.
+// Copy the /exec URL into VITE_SHEETS_URL in your .env file.
 
 function doPost(e) {
   try {
     const data  = JSON.parse(e.postData.contents)
     const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet()
 
-    // Add header row if the sheet is empty
     if (sheet.getLastRow() === 0) {
-      sheet.appendRow(['Email', 'Signed Up (IST)', 'Row Added'])
-      sheet.getRange(1, 1, 1, 3).setFontWeight('bold')
+      sheet.appendRow(['Email', 'Signed Up (IST)', 'Source', 'Row Added'])
+      sheet.getRange(1, 1, 1, 4).setFontWeight('bold')
     }
 
     const signedAt = data.signed_at
@@ -21,6 +20,7 @@ function doPost(e) {
     sheet.appendRow([
       data.email,
       signedAt,
+      data.source || '—',
       new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
     ])
 
