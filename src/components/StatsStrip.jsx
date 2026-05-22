@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 
 const STATS = [
-  { end: 3500, suffix: '+', label: 'Claimable Territories Worldwide', mono: true },
-  { end: 60, suffix: ' M+', label: 'Kilometres of Road to Explore', mono: true },
-  { end: 0, suffix: '', label: 'Direct Competitors in This Space', mono: true },
-  { display: 'Forever', label: 'Your exploration data is yours', mono: false },
+  { end: 3500, suffix: '+', label: 'Explorable Places Worldwide', mono: true },
+  { end: 60, suffix: ' M+', label: 'Kilometres of World to Discover', mono: true },
+  { end: 0, suffix: '', label: 'Apps That Map Your Life Like This', mono: true },
+  { display: 'Forever', label: 'Your exploration story is yours', mono: false },
 ]
 
 function easeOut(t) { return 1 - Math.pow(1 - t, 3) }

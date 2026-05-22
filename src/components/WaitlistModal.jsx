@@ -3,9 +3,9 @@ import { addToWaitlist, trackClick } from '../lib/supabase'
 
 const PERKS = [
   'Free Pro plan for life',
-  '1,000 founding rider spots only',
+  'One of 1,000 founding explorers',
   'Priority early access at launch',
-  'Your name in the launch credits',
+  'Your name in our explorer credits',
 ]
 
 export default function WaitlistModal({ onClose }) {
@@ -43,17 +43,17 @@ export default function WaitlistModal({ onClose }) {
 
           {state === 'success' ? (
             <div className="wm-success">
-              <div className="wm-success-badge">FOUNDING RIDER · LOCKED IN</div>
+              <div className="wm-success-badge">FOUNDING EXPLORER · LOCKED IN</div>
               <h2 className="wm-success-h">You're<br/><span className="wm-acc">in.</span></h2>
               <p className="wm-success-sub">
-                We'll reach you the moment RoadClaim launches.<br/>
-                Your founding spot is permanently reserved.
+                We'll reach you the moment Mileo launches.<br/>
+                Your founding explorer spot is permanently reserved.
               </p>
             </div>
           ) : (
             <>
-              <p className="wm-eyebrow">Founding Riders · 1,000 spots</p>
-              <h2 className="wm-title">Claim your<br/>founding spot.</h2>
+              <p className="wm-eyebrow">Early Explorers · 1,000 spots</p>
+              <h2 className="wm-title">Start your<br/>exploration journey.</h2>
               <p className="wm-sub">
                 Enter your email to lock in your place.<br/>
                 Free Pro for life — no spam, ever.
@@ -77,11 +77,11 @@ export default function WaitlistModal({ onClose }) {
                   type="submit"
                   disabled={state === 'loading'}
                 >
-                  {state === 'loading' ? 'Claiming...' : 'Claim your territory →'}
+                  {state === 'loading' ? 'Joining...' : 'Join the first explorers →'}
                 </button>
               </form>
 
-              <p className="wm-footnote">No spam. No noise. Just your spot.</p>
+              <p className="wm-footnote">No spam. No noise. Just your place among the first explorers.</p>
             </>
           )}
         </div>
@@ -90,12 +90,12 @@ export default function WaitlistModal({ onClose }) {
         <div className="wm-right">
           <div className="wm-brand">
             <span className="wm-brand-dot" />
-            <span className="wm-brand-name">RoadClaim</span>
+            <span className="wm-brand-name">Mileo</span>
           </div>
 
           <h3 className="wm-right-h">
-            Every road<br/>you've ridden,<br/>
-            <span className="wm-right-acc">claimed forever.</span>
+            Every journey<br/>you've explored,<br/>
+            <span className="wm-right-acc">remembered forever.</span>
           </h3>
 
           <ul className="wm-perks">
@@ -113,7 +113,7 @@ export default function WaitlistModal({ onClose }) {
                 <span key={i} className="wm-rider-dot" style={{ '--ri': i }} />
               ))}
             </div>
-            <p className="wm-riders-label">247 riders already claimed their spot</p>
+            <p className="wm-riders-label">247 explorers already joined the journey</p>
           </div>
         </div>
 

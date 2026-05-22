@@ -16,10 +16,10 @@ export default function VideoSection() {
       <div className="video-content">
         <blockquote className="video-quote" data-animate>
           "Your bike has taken you to places you have half-forgotten.
-          RoadClaim remembers every one of them."
+          Mileo remembers every one of them."
         </blockquote>
         <p className="video-attr" data-animate data-delay="160">
-          RoadClaim Beta Rider · Chennai
+          Mileo Early Explorer · Chennai
         </p>
       </div>
     </section>

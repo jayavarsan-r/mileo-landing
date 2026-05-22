@@ -48,7 +48,7 @@ export default function AdminPage() {
     return (
       <div className="admin-page">
         <div className="admin-login">
-          <div className="admin-logo">RoadClaim</div>
+          <div className="admin-logo">Mileo</div>
           <h1 className="admin-title">Admin Dashboard</h1>
           <form onSubmit={login}>
             <input

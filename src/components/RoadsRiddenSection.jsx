@@ -32,26 +32,26 @@ export default function RoadsRiddenSection() {
         <div className="feature-text">
           <div className="section-eyebrow" data-animate>
             <span className="eyebrow-dot" />
-            Roads-Ridden Map
+            Your Exploration Map
           </div>
           <h2 className="feature-headline" data-animate data-delay="80">
-            Every road you ride, permanently marked.
+            Every road you travel, permanently part of your story.
           </h2>
           <p className="feature-body" data-animate data-delay="160">
-            Your GPS track is matched to actual road geometry and stored as a
-            permanent part of your map. Roads glow in your colour. Roads you
-            have not yet ridden stay dark. The contrast between glowing and grey
+            Your GPS track is matched to actual road geometry and becomes a
+            permanent part of your personal map. Roads you've explored glow in your colour. Roads you
+            haven't yet visited stay waiting. The contrast between discovered and undiscovered
             is the whole motivation.
           </p>
           <div className="feature-proofs" data-animate data-delay="240">
             <div className="feature-proof">
-              Matched to OpenStreetMap road geometry — exact, not approximate
+              Matched to OpenStreetMap geometry — exact, not approximate
             </div>
             <div className="feature-proof">
-              Works completely offline — boundary data stored on device
+              Works completely offline — your journey data stays on device
             </div>
             <div className="feature-proof">
-              Auto-triggers when riding speed detected — no manual start
+              Auto-records when movement detected — no manual start needed
             </div>
           </div>
         </div>

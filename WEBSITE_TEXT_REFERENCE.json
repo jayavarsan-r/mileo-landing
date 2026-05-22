@@ -1,0 +1,968 @@
+{
+  "metadata": {
+    "project": "TRAVELITT - RoadClaim Website",
+    "date_created": "2026-05-22",
+    "purpose": "Structured reference for all website text elements for psychology-driven optimization",
+    "total_sections": 11,
+    "total_text_elements": 100
+  },
+  "sections": [
+    {
+      "section_id": "01-navigation",
+      "section_name": "Navigation & Navbar",
+      "component_file": "src/components/Navbar.jsx",
+      "elements": [
+        {
+          "id": "nav-logo",
+          "type": "brand",
+          "current_text": "RoadClaim",
+          "line_number": 24,
+          "psychology": "Brand identity, ownership promise",
+          "suggested_alternatives": ["RoadClaim.", "RoadClaim - Claim Your Territory"],
+          "event_tracked": "none",
+          "emotional_trigger": ["credibility", "clarity"]
+        },
+        {
+          "id": "nav-features",
+          "type": "link",
+          "current_text": "Features",
+          "line_number": 28,
+          "psychology": "Navigation, clarity",
+          "suggested_alternatives": ["What We Do", "Capabilities", "Powers"],
+          "event_tracked": "nav_scroll_features",
+          "emotional_trigger": ["curiosity"]
+        },
+        {
+          "id": "nav-how-it-works",
+          "type": "link",
+          "current_text": "How It Works",
+          "line_number": 29,
+          "psychology": "Educational, reduces friction",
+          "suggested_alternatives": ["The Process", "Getting Started", "See It Work"],
+          "event_tracked": "nav_scroll_how_it_works",
+          "emotional_trigger": ["clarity", "reassurance"]
+        },
+        {
+          "id": "nav-routes",
+          "type": "link",
+          "current_text": "Routes",
+          "line_number": 30,
+          "psychology": "Clear destination",
+          "suggested_alternatives": ["Iconic Routes", "Popular Routes", "Ride Ideas"],
+          "event_tracked": "nav_scroll_routes",
+          "emotional_trigger": ["adventure", "inspiration"]
+        },
+        {
+          "id": "nav-cta-button",
+          "type": "cta_button",
+          "current_text": "Join the Waitlist",
+          "line_number": 33,
+          "psychology": "Primary conversion, community feeling",
+          "suggested_alternatives": ["Get Early Access", "Claim Your Spot", "Join Now"],
+          "event_tracked": "nav_cta",
+          "emotional_trigger": ["FOMO", "community", "exclusivity"]
+        }
+      ]
+    },
+    {
+      "section_id": "02-hero",
+      "section_name": "Hero Section",
+      "component_file": "src/components/Hero.jsx",
+      "is_primary_focus": true,
+      "elements": [
+        {
+          "id": "hero-eyebrow",
+          "type": "tag",
+          "current_text": "Now in development",
+          "line_number": 161,
+          "psychology": "Status transparency, manages expectations",
+          "suggested_alternatives": ["Coming 2025", "In Development", "Building Now"],
+          "event_tracked": "none",
+          "emotional_trigger": ["transparency", "credibility"]
+        },
+        {
+          "id": "hero-headline-main",
+          "type": "h1_headline",
+          "current_text": "Every road you ride.\nPermanently yours.",
+          "line_number": "165-166",
+          "psychology": "Core value prop: completeness + ownership + permanence",
+          "accent_word": "Permanently",
+          "suggested_alternatives": [
+            "Every road you claim.\nForever yours.",
+            "Capture every road.\nMake it yours.",
+            "Every road matters.\nYours forever."
+          ],
+          "event_tracked": "none",
+          "emotional_trigger": ["power", "ownership", "permanence", "completeness"]
+        },
+        {
+          "id": "hero-subheadline",
+          "type": "p_subheading",
+          "current_text": "RoadClaim automatically tracks every road you ride and fills your personal map with the territory you have explored. Your coverage. Your conquest. Your identity as a rider.",
+          "line_number": "169-173",
+          "psychology": "Benefit explanation + personalization + gamification + identity",
+          "keywords": ["automatically", "your map", "your coverage", "your conquest", "your identity"],
+          "suggested_alternatives": [
+            "Every ride gets recorded. Your map fills with territory you've conquered. Your identity as a rider—permanently yours.",
+            "Automatic GPS tracking. One personal map. Every road you ride becomes part of your riding identity forever."
+          ],
+          "event_tracked": "none",
+          "emotional_trigger": ["convenience", "ownership", "achievement", "identity", "pride"]
+        },
+        {
+          "id": "hero-cta-primary",
+          "type": "cta_button",
+          "current_text": "Join the Waitlist",
+          "line_number": 177,
+          "psychology": "Main conversion: community + exclusivity",
+          "suggested_alternatives": [
+            "Claim Your Spot",
+            "Get Early Access",
+            "Join Now",
+            "Reserve My Territory"
+          ],
+          "event_tracked": "hero_primary_cta",
+          "emotional_trigger": ["FOMO", "community", "exclusivity", "urgency"]
+        },
+        {
+          "id": "hero-cta-secondary",
+          "type": "cta_button",
+          "current_text": "See How It Works",
+          "line_number": 180,
+          "psychology": "Educational, lower-commitment CTA",
+          "suggested_alternatives": [
+            "How It Works",
+            "Learn More",
+            "Watch Demo"
+          ],
+          "event_tracked": "hero_secondary_cta",
+          "emotional_trigger": ["curiosity", "reassurance"]
+        },
+        {
+          "id": "hero-phone-stat-1",
+          "type": "stat",
+          "current_text": "47 Districts",
+          "line_number": "58-59",
+          "psychology": "Social proof, scale validation",
+          "suggested_alternatives": [
+            "47+ Claimed",
+            "47 Territories"
+          ],
+          "event_tracked": "none",
+          "emotional_trigger": ["social_proof", "scale"]
+        },
+        {
+          "id": "hero-phone-stat-2",
+          "type": "stat",
+          "current_text": "6 States",
+          "line_number": "63-64",
+          "psychology": "Geographic reach",
+          "suggested_alternatives": [
+            "6 Regions",
+            "6+ States"
+          ],
+          "event_tracked": "none",
+          "emotional_trigger": ["scale", "geography"]
+        },
+        {
+          "id": "hero-phone-stat-3",
+          "type": "stat",
+          "current_text": "5.8% World",
+          "line_number": "68-69",
+          "psychology": "Global scale, progress indication",
+          "suggested_alternatives": [
+            "5.8% Global",
+            "Growing Worldwide"
+          ],
+          "event_tracked": "none",
+          "emotional_trigger": ["scale", "progress"]
+        }
+      ]
+    },
+    {
+      "section_id": "03-ticker",
+      "section_name": "Activity Ticker Messages",
+      "component_file": "src/components/Hero.jsx",
+      "element_type": "rotating_messages",
+      "rotation_interval_ms": 4000,
+      "elements": [
+        {
+          "id": "ticker-1",
+          "type": "social_proof",
+          "current_text": "Ravi just claimed Kodagu District — 14 new roads",
+          "line_number": 5,
+          "psychology": "Real user activity, specific achievement",
+          "focus": "Territory + Roads quantity",
+          "suggested_alternatives": [
+            "Ravi mapped 14 roads in Kodagu District",
+            "Ravi's territory just grew by 14 roads"
+          ],
+          "emotional_trigger": ["social_proof", "achievement"]
+        },
+        {
+          "id": "ticker-2",
+          "type": "social_proof",
+          "current_text": "Priya's territory coverage crossed 30%",
+          "line_number": 6,
+          "psychology": "Personal progress milestone",
+          "focus": "Progress tracking",
+          "suggested_alternatives": [
+            "Priya reached 30% coverage—halfway there",
+            "Priya just hit 30% territory claimed"
+          ],
+          "emotional_trigger": ["progress", "achievement"]
+        },
+        {
+          "id": "ticker-3",
+          "type": "social_proof",
+          "current_text": "Arjun completed the Coorg Circuit — 847 km",
+          "line_number": 7,
+          "psychology": "Big numbers, journey completion",
+          "focus": "Scale & endurance",
+          "suggested_alternatives": [
+            "Arjun crushed the Coorg Circuit: 847 km",
+            "Arjun: Coorg Circuit complete (847 km)"
+          ],
+          "emotional_trigger": ["scale", "achievement", "endurance"]
+        },
+        {
+          "id": "ticker-4",
+          "type": "social_proof",
+          "current_text": "Meera claimed an Uncharted territory in Arunachal Pradesh",
+          "line_number": 8,
+          "psychology": "Rarity, exploration, uniqueness",
+          "focus": "Adventure, unique territories",
+          "suggested_alternatives": [
+            "Meera unlocked Uncharted territory in Arunachal",
+            "Meera is now the first in Arunachal Pradesh"
+          ],
+          "emotional_trigger": ["rarity", "exploration", "uniqueness"]
+        }
+      ]
+    },
+    {
+      "section_id": "04-features",
+      "section_name": "Feature Bento Section",
+      "component_file": "src/components/FeatureBento.jsx",
+      "section_id_anchor": "features",
+      "elements": [
+        {
+          "id": "feature-bento-kicker",
+          "type": "tag",
+          "current_text": "What RoadClaim does",
+          "line_number": 29,
+          "psychology": "Section intro, clarity",
+          "suggested_alternatives": [
+            "How RoadClaim Works",
+            "The Core Features",
+            "Your Powers"
+          ],
+          "emotional_trigger": ["clarity"]
+        },
+        {
+          "id": "feature-1-roads",
+          "type": "feature_card",
+          "number": "01",
+          "name": "Roads",
+          "stat": "every road. yours.",
+          "description": "GPS matched to real road geometry. Every segment you ride glows permanently on your map — exact, not approximate. Your routes become your identity.",
+          "line_number": "3-8",
+          "psychology": "Accuracy + ownership + identity",
+          "keywords": ["GPS matched", "glows permanently", "exact", "your identity"],
+          "emotional_trigger": ["credibility", "ownership", "identity"]
+        },
+        {
+          "id": "feature-2-territories",
+          "type": "feature_card",
+          "number": "02",
+          "name": "Territories",
+          "stat": "claim every boundary",
+          "description": "Cross a district boundary and it's claimed instantly — forever. 3,500+ territories worldwide waiting to be owned. Watch your empire grow with every ride.",
+          "line_number": "10-15",
+          "psychology": "Gamification + scale + empire building",
+          "keywords": ["claimed instantly", "forever", "3,500+", "empire grow", "owned"],
+          "emotional_trigger": ["conquest", "status", "scale", "urgency"]
+        },
+        {
+          "id": "feature-3-diary",
+          "type": "feature_card",
+          "number": "03",
+          "name": "Diary",
+          "stat": "your travel diary",
+          "description": "Every journey automatically archived. Roads, territories, distance, time — all of it. Scroll back through years of rides. A record only you could have built.",
+          "line_number": "17-22",
+          "psychology": "Memory preservation + legacy + uniqueness",
+          "keywords": ["automatically archived", "scroll back through years", "only you could have built"],
+          "emotional_trigger": ["nostalgia", "legacy", "uniqueness"]
+        }
+      ]
+    },
+    {
+      "section_id": "05-stats",
+      "section_name": "Stats Strip",
+      "component_file": "src/components/StatsStrip.jsx",
+      "animation_trigger": "on_scroll",
+      "elements": [
+        {
+          "id": "stat-territories",
+          "type": "animated_number",
+          "number": 3500,
+          "suffix": "+",
+          "label": "Claimable Territories Worldwide",
+          "line_number": 4,
+          "psychology": "Abundance, endless possibilities",
+          "suggested_alternatives": [
+            "3,500+ Territories to Claim",
+            "3,500+ Districts Waiting"
+          ],
+          "emotional_trigger": ["opportunity", "scale"]
+        },
+        {
+          "id": "stat-roads",
+          "type": "animated_number",
+          "number": 60,
+          "suffix": " M+",
+          "label": "Kilometres of Road to Explore",
+          "line_number": 5,
+          "psychology": "Scale, adventure playground",
+          "suggested_alternatives": [
+            "60M+ km of Road Ahead",
+            "60M+ Kilometers to Ride"
+          ],
+          "emotional_trigger": ["adventure", "scale", "opportunity"]
+        },
+        {
+          "id": "stat-competitors",
+          "type": "animated_number",
+          "number": 0,
+          "suffix": "",
+          "label": "Direct Competitors in This Space",
+          "line_number": 6,
+          "psychology": "Competitive moat, uniqueness",
+          "suggested_alternatives": [
+            "0 Competitors",
+            "0 Others Like This"
+          ],
+          "emotional_trigger": ["uniqueness", "exclusivity"],
+          "note": "Strong claim—verify accuracy"
+        },
+        {
+          "id": "stat-data-ownership",
+          "type": "text_stat",
+          "display": "Forever",
+          "label": "Your exploration data is yours",
+          "line_number": 7,
+          "psychology": "Data ownership, privacy promise",
+          "suggested_alternatives": [
+            "Forever: Your data, forever",
+            "Your Data. Forever Yours."
+          ],
+          "emotional_trigger": ["privacy", "ownership", "trust"]
+        }
+      ]
+    },
+    {
+      "section_id": "06-diary",
+      "section_name": "Diary Section - Memory Preservation",
+      "component_file": "src/components/DiarySection.jsx",
+      "elements": [
+        {
+          "id": "diary-eyebrow",
+          "type": "tag",
+          "current_text": "Your riding life, preserved",
+          "line_number": 38,
+          "psychology": "Value frame: preservation",
+          "suggested_alternatives": [
+            "Your Story, Preserved",
+            "Every Journey, Saved"
+          ],
+          "emotional_trigger": ["preservation", "value"]
+        },
+        {
+          "id": "diary-headline",
+          "type": "h2_headline",
+          "current_text": "You'll forget.\nRoadClaim\nwon't.",
+          "line_number": "39-41",
+          "accent_word": "won't",
+          "psychology": "Human vulnerability vs. digital permanence",
+          "suggested_alternatives": [
+            "Memory fades.\nRoadClaim doesn't.",
+            "You forgot.\nWe remember."
+          ],
+          "emotional_trigger": ["reassurance", "reliability", "permanence"]
+        },
+        {
+          "id": "diary-subheading",
+          "type": "p_subheading",
+          "current_text": "Every road you've ever ridden — the exact route, the exact moment, the exact time. Captured automatically. Yours to relive, forever. Even the rides you've already forgotten.",
+          "line_number": "42-45",
+          "psychology": "Precision + passivity + nostalgia + memory recovery",
+          "keywords": ["exact route, exact moment, exact time", "automatically", "relive", "forever", "already forgotten"],
+          "emotional_trigger": ["nostalgia", "amazement", "relief"]
+        },
+        {
+          "id": "diary-chip-1",
+          "type": "memory_card",
+          "date": "APR 14, 2022 · 6:43 AM",
+          "route": "Coorg Circuit",
+          "sub": "247 km · yours forever",
+          "line_number": "5-8",
+          "psychology": "Specific memory, impressive scale",
+          "emotional_trigger": ["nostalgia", "accomplishment"]
+        },
+        {
+          "id": "diary-chip-2",
+          "type": "memory_card",
+          "date": "FIRST CLAIMED ROAD ↗",
+          "route": "Your milestone",
+          "sub": "The moment you went gold",
+          "line_number": "11-14",
+          "psychology": "First achievement, status milestone",
+          "emotional_trigger": ["achievement", "status"]
+        },
+        {
+          "id": "diary-chip-3",
+          "type": "memory_card",
+          "date": "YOUR LONGEST RIDE",
+          "route": "847 km non-stop",
+          "sub": "Still your record",
+          "line_number": "16-19",
+          "psychology": "Personal record, bragging right",
+          "emotional_trigger": ["achievement", "pride"]
+        },
+        {
+          "id": "diary-claim-1",
+          "type": "value_claim",
+          "label": "Record",
+          "text": "Every road, every boundary — captured automatically as you ride.",
+          "line_number": 25,
+          "psychology": "Completeness, passive collection",
+          "emotional_trigger": ["convenience", "completeness"]
+        },
+        {
+          "id": "diary-claim-2",
+          "type": "value_claim",
+          "label": "Claim",
+          "text": "Territories glow gold the moment you cross them. Yours forever.",
+          "line_number": 26,
+          "psychology": "Visual reward, permanence",
+          "emotional_trigger": ["visual_satisfaction", "permanence"]
+        },
+        {
+          "id": "diary-claim-3",
+          "type": "value_claim",
+          "label": "Revisit",
+          "text": "Go back to any ride, any road, any moment — anytime.",
+          "line_number": 27,
+          "psychology": "Agency, time-travel memory",
+          "emotional_trigger": ["control", "nostalgia", "agency"]
+        }
+      ]
+    },
+    {
+      "section_id": "07-roads-ridden",
+      "section_name": "Roads Ridden Map Section",
+      "component_file": "src/components/RoadsRiddenSection.jsx",
+      "section_id_anchor": "features",
+      "elements": [
+        {
+          "id": "roads-eyebrow",
+          "type": "tag",
+          "current_text": "Roads-Ridden Map",
+          "line_number": 35,
+          "psychology": "Feature category",
+          "emotional_trigger": ["clarity"]
+        },
+        {
+          "id": "roads-headline",
+          "type": "h2_headline",
+          "current_text": "Every road you ride, permanently marked.",
+          "line_number": "37-39",
+          "psychology": "Completeness + permanence + visibility",
+          "keywords": ["every road", "permanently", "marked"],
+          "emotional_trigger": ["permanence", "visibility", "recognition"]
+        },
+        {
+          "id": "roads-body",
+          "type": "p_body",
+          "current_text": "Your GPS track is matched to actual road geometry and stored as a permanent part of your map. Roads glow in your colour. Roads you have not yet ridden stay dark. The contrast between glowing and grey is the whole motivation.",
+          "line_number": "40-45",
+          "psychology": "Technical credibility + personalization + gamification + psychology acknowledgment",
+          "keywords": ["GPS matched", "permanent", "glow", "colour", "contrast", "motivation"],
+          "emotional_trigger": ["credibility", "gamification", "motivation"]
+        },
+        {
+          "id": "roads-proof-1",
+          "type": "proof_point",
+          "current_text": "Matched to OpenStreetMap road geometry — exact, not approximate",
+          "line_number": 48,
+          "psychology": "Technical credibility, precision",
+          "emotional_trigger": ["credibility", "precision"]
+        },
+        {
+          "id": "roads-proof-2",
+          "type": "proof_point",
+          "current_text": "Works completely offline — boundary data stored on device",
+          "line_number": 51,
+          "psychology": "Privacy, independence, reliability",
+          "emotional_trigger": ["privacy", "independence", "reliability"]
+        },
+        {
+          "id": "roads-proof-3",
+          "type": "proof_point",
+          "current_text": "Auto-triggers when riding speed detected — no manual start",
+          "line_number": 54,
+          "psychology": "Convenience, passive operation",
+          "emotional_trigger": ["convenience", "ease_of_use"]
+        }
+      ]
+    },
+    {
+      "section_id": "08-territories",
+      "section_name": "Territory Conquest Section",
+      "component_file": "src/components/TerritoryConquestSection.jsx",
+      "elements": [
+        {
+          "id": "territory-eyebrow",
+          "type": "tag",
+          "current_text": "Territorial Conquest",
+          "line_number": 59,
+          "psychology": "Feature name, grandeur",
+          "emotional_trigger": ["power", "conquest"]
+        },
+        {
+          "id": "territory-headline",
+          "type": "h2_headline",
+          "current_text": "Claim every district you cross. Keep it forever.",
+          "line_number": "61-62",
+          "psychology": "Action + completeness + permanence",
+          "keywords": ["Claim", "every district", "forever"],
+          "emotional_trigger": ["control", "conquest", "permanence"]
+        },
+        {
+          "id": "territory-body",
+          "type": "p_body",
+          "current_text": "The moment your GPS track crosses a district boundary for the first time, that territory fills with your colour. Organic boundary shapes — not hexagons. Not grids. The actual irregular shape of the place you just conquered.",
+          "line_number": "64-68",
+          "psychology": "Immediacy + ownership + authenticity + uniqueness",
+          "keywords": ["moment", "first time", "your colour", "organic", "irregular"],
+          "emotional_trigger": ["conquest", "immediacy", "authenticity"]
+        },
+        {
+          "id": "territory-rarity-1",
+          "type": "rarity_badge",
+          "current_text": "Uncharted — fewer than 10 riders",
+          "line_number": 71,
+          "psychology": "Ultra-rare, exclusive status",
+          "emotional_trigger": ["rarity", "exclusivity", "status"]
+        },
+        {
+          "id": "territory-rarity-2",
+          "type": "rarity_badge",
+          "current_text": "Rare — fewer than 50 riders",
+          "line_number": 72,
+          "psychology": "Competitive advantage, status",
+          "emotional_trigger": ["status", "achievement"]
+        },
+        {
+          "id": "territory-rarity-3",
+          "type": "rarity_badge",
+          "current_text": "Explored — fewer than 500 riders",
+          "line_number": 73,
+          "psychology": "Milestone achievement",
+          "emotional_trigger": ["achievement", "progress"]
+        },
+        {
+          "id": "territory-toast-title",
+          "type": "notification",
+          "current_text": "New territory claimed",
+          "line_number": 50,
+          "psychology": "Achievement celebration",
+          "emotional_trigger": ["achievement", "celebration"]
+        }
+      ]
+    },
+    {
+      "section_id": "09-routes",
+      "section_name": "Iconic Routes Section",
+      "component_file": "src/components/IconicRoutes.jsx",
+      "section_id_anchor": "routes",
+      "elements": [
+        {
+          "id": "routes-tag",
+          "type": "tag",
+          "current_text": "Iconic Routes",
+          "line_number": 19,
+          "psychology": "Section label",
+          "emotional_trigger": ["clarity"]
+        },
+        {
+          "id": "routes-headline",
+          "type": "h2_headline",
+          "current_text": "Every road. Every territory. Every circuit.",
+          "line_number": "20-22",
+          "psychology": "Completeness, progression, scale",
+          "emotional_trigger": ["completeness", "scale"]
+        }
+      ],
+      "routes_list": [
+        {
+          "name": "East Coast Road",
+          "distance": "160 km",
+          "difficulty": "Easy",
+          "psychology": "Accessible entry"
+        },
+        {
+          "name": "Yercaud Loop",
+          "distance": "94 km",
+          "difficulty": "Moderate",
+          "psychology": "Quick challenge"
+        },
+        {
+          "name": "Kodaikanal Loop",
+          "distance": "210 km",
+          "difficulty": "Moderate",
+          "psychology": "Popular, scenic"
+        },
+        {
+          "name": "Coorg Circuit",
+          "distance": "340 km",
+          "difficulty": "Moderate",
+          "psychology": "Featured in ticker (social proof)"
+        },
+        {
+          "name": "Ooty via Pykara",
+          "distance": "280 km",
+          "difficulty": "Moderate",
+          "psychology": "Scenic route"
+        },
+        {
+          "name": "Chikkamagaluru Trail",
+          "distance": "420 km",
+          "difficulty": "Challenging",
+          "psychology": "High difficulty option"
+        },
+        {
+          "name": "Sakleshpur Ghat",
+          "distance": "180 km",
+          "difficulty": "Challenging",
+          "psychology": "Mountain pass appeal"
+        },
+        {
+          "name": "Agumbe Ghat",
+          "distance": "140 km",
+          "difficulty": "Challenging",
+          "psychology": "Scenic challenge"
+        },
+        {
+          "name": "Nandi Hills Loop",
+          "distance": "110 km",
+          "difficulty": "Easy",
+          "psychology": "Popular, accessible"
+        },
+        {
+          "name": "Skandagiri Dawn",
+          "distance": "90 km",
+          "difficulty": "Easy",
+          "psychology": "Dawn-themed, exclusive"
+        }
+      ]
+    },
+    {
+      "section_id": "10-story",
+      "section_name": "Road Typo (Story) Section",
+      "component_file": "src/components/RoadTypoSection.jsx",
+      "elements": [
+        {
+          "id": "story-tag",
+          "type": "tag",
+          "current_text": "Every journey. Documented.",
+          "line_number": 19,
+          "psychology": "Elevation from tracking to legacy",
+          "suggested_alternatives": [
+            "Your story awaits",
+            "Every journey matters"
+          ],
+          "emotional_trigger": ["importance", "legacy"]
+        },
+        {
+          "id": "story-headline",
+          "type": "h2_headline",
+          "current_text": "Your road.\nYour story.",
+          "line_number": "20-22",
+          "accent_word": "Your story",
+          "psychology": "Shift from literal (roads) to narrative (story)",
+          "suggested_alternatives": [
+            "Your routes.\nYour legacy.",
+            "Your adventure.\nYour legacy."
+          ],
+          "emotional_trigger": ["identity", "narrative", "meaning"]
+        },
+        {
+          "id": "story-subheading",
+          "type": "p_subheading",
+          "current_text": "RoadClaim turns every ride into a permanent chapter in the story of everywhere you've ever been.",
+          "line_number": "24-26",
+          "psychology": "Life narrative, memoir, meaning-making",
+          "keywords": ["permanent chapter", "story", "everywhere you've been"],
+          "suggested_alternatives": [
+            "Every ride becomes a chapter. Your history, permanently recorded.",
+            "Build the story of your adventures—one road at a time."
+          ],
+          "emotional_trigger": ["meaning", "legacy", "narrative"]
+        }
+      ]
+    },
+    {
+      "section_id": "11-waitlist",
+      "section_name": "Waitlist Section",
+      "component_file": "src/components/WaitlistSection.jsx",
+      "section_id_anchor": "waitlist",
+      "has_two_states": true,
+      "pre_signup_state": {
+        "elements": [
+          {
+            "id": "wl-eyebrow",
+            "type": "tag",
+            "current_text": "Founding Riders · 1,000 spots",
+            "line_number": 55,
+            "psychology": "Exclusivity + scarcity",
+            "suggested_alternatives": [
+              "1,000 Founding Spots Available",
+              "Founding Riders — Limited Spots"
+            ],
+            "emotional_trigger": ["FOMO", "exclusivity", "scarcity"]
+          },
+          {
+            "id": "wl-headline",
+            "type": "h2_headline",
+            "current_text": "Claim\nyour\nworld.",
+            "line_number": "56-59",
+            "accent_word": "world",
+            "psychology": "Action + possession + sovereignty",
+            "suggested_alternatives": [
+              "Claim\nyour\nempire.",
+              "Own\nyour\nterritory."
+            ],
+            "emotional_trigger": ["empowerment", "possession"]
+          },
+          {
+            "id": "wl-perks-header",
+            "type": "section_header",
+            "implicit_text": "Benefits",
+            "line_number": "61-66",
+            "psychology": "Value proposition",
+            "emotional_trigger": ["value", "benefit"]
+          },
+          {
+            "id": "wl-perk-1",
+            "type": "perk",
+            "current_text": "Free Pro for life",
+            "line_number": 5,
+            "psychology": "Lifetime value, no future charges",
+            "suggested_alternatives": [
+              "Premium features. Forever free.",
+              "Lifetime Pro access"
+            ],
+            "emotional_trigger": ["value", "savings"]
+          },
+          {
+            "id": "wl-perk-2",
+            "type": "perk",
+            "current_text": "1,000 founding rider spots",
+            "line_number": 6,
+            "psychology": "Scarcity, exclusivity",
+            "suggested_alternatives": [
+              "Exclusive founding member status",
+              "One of 1,000 founders"
+            ],
+            "emotional_trigger": ["exclusivity", "scarcity"]
+          },
+          {
+            "id": "wl-perk-3",
+            "type": "perk",
+            "current_text": "Priority early access at launch",
+            "line_number": 7,
+            "psychology": "Timing advantage",
+            "suggested_alternatives": [
+              "First to ride when we launch",
+              "Day-one access guaranteed"
+            ],
+            "emotional_trigger": ["urgency", "advantage"]
+          },
+          {
+            "id": "wl-perk-4",
+            "type": "perk",
+            "current_text": "Your name in launch credits",
+            "line_number": 8,
+            "psychology": "Recognition, legacy",
+            "suggested_alternatives": [
+              "Permanent credit in our hall of fame",
+              "Your name, forever in our story"
+            ],
+            "emotional_trigger": ["recognition", "legacy", "ego"]
+          },
+          {
+            "id": "wl-form-input",
+            "type": "form_input",
+            "placeholder": "your@email.com",
+            "line_number": 80,
+            "psychology": "Clear example, reduces friction",
+            "emotional_trigger": ["clarity", "ease"]
+          },
+          {
+            "id": "wl-form-button",
+            "type": "cta_button",
+            "current_text": "Claim your territory →",
+            "line_number": 102,
+            "psychology": "Thematic consistency, action",
+            "suggested_alternatives": [
+              "Claim your spot →",
+              "Join the founders →",
+              "Get early access →"
+            ],
+            "emotional_trigger": ["action", "thematic_consistency"]
+          },
+          {
+            "id": "wl-form-loading",
+            "type": "button_state",
+            "current_text": "Claiming...",
+            "line_number": 99,
+            "psychology": "Progress feedback",
+            "emotional_trigger": ["anticipation"]
+          },
+          {
+            "id": "wl-privacy-note",
+            "type": "reassurance",
+            "current_text": "No spam. No noise. Just your spot.",
+            "line_number": 68,
+            "psychology": "Privacy assurance + exclusivity",
+            "suggested_alternatives": [
+              "No spam. Exclusive updates only.",
+              "Clean inbox. Curated updates."
+            ],
+            "emotional_trigger": ["trust", "relief"]
+          },
+          {
+            "id": "wl-metadata",
+            "type": "metadata",
+            "current_text": "ROADCLAIM · BETA 2025 · WORLDWIDE",
+            "line_number": "106-110",
+            "psychology": "Brand + timeline + scale",
+            "emotional_trigger": ["legitimacy", "scale", "timeline"]
+          }
+        ]
+      },
+      "post_signup_state": {
+        "elements": [
+          {
+            "id": "wl-success-tag",
+            "type": "tag",
+            "current_text": "Claim registered · Worldwide",
+            "line_number": 34,
+            "psychology": "Confirmation of action",
+            "emotional_trigger": ["success", "confirmation"]
+          },
+          {
+            "id": "wl-success-headline",
+            "type": "h2_headline",
+            "current_text": "You're\nin.",
+            "line_number": "35",
+            "accent_word": "in",
+            "psychology": "Membership, belonging",
+            "suggested_alternatives": [
+              "You're\nin the club.",
+              "Welcome\nin."
+            ],
+            "emotional_trigger": ["belonging", "success"]
+          },
+          {
+            "id": "wl-success-message",
+            "type": "p_confirmation",
+            "current_text": "We'll reach out the moment RoadClaim launches in your area. Your founding spot is reserved.",
+            "line_number": "36-38",
+            "psychology": "Reassurance + VIP treatment + clarity",
+            "suggested_alternatives": [
+              "Your spot is locked in. We'll reach out at launch.",
+              "Reserved and ready. We'll find you at launch."
+            ],
+            "emotional_trigger": ["reassurance", "VIP_treatment"]
+          },
+          {
+            "id": "wl-success-badge",
+            "type": "badge",
+            "current_text": "FOUNDING RIDER",
+            "line_number": 41,
+            "psychology": "Status achievement",
+            "emotional_trigger": ["status", "achievement"]
+          }
+        ]
+      }
+    },
+    {
+      "section_id": "12-footer",
+      "section_name": "Footer",
+      "component_file": "src/components/Footer.jsx",
+      "elements": [
+        {
+          "id": "footer-logo",
+          "type": "brand",
+          "current_text": "RoadClaim",
+          "line_number": 8,
+          "psychology": "Brand presence",
+          "emotional_trigger": ["brand_recall"]
+        },
+        {
+          "id": "footer-tagline",
+          "type": "tagline",
+          "current_text": "Built by a CS student at VIT Chennai. Launching 2025.",
+          "line_number": "9-11",
+          "psychology": "Personal credibility + authenticity + timeline",
+          "suggested_alternatives": [
+            "Built by a student builder. Launching 2025.",
+            "Built with passion. Launching 2025."
+          ],
+          "emotional_trigger": ["authenticity", "credibility", "timeline"]
+        },
+        {
+          "id": "footer-legal-notice",
+          "type": "legal_text",
+          "current_text": "RoadClaim is not affiliated with any mapping service or motorcycle brand. All ride data is GPS-verified and stored securely.",
+          "line_number": "45-47",
+          "psychology": "Independence + trust + security",
+          "emotional_trigger": ["trust", "security", "independence"]
+        }
+      ]
+    }
+  ],
+  "optimization_opportunities": [
+    {
+      "category": "FOMO & Scarcity",
+      "current_strength": "1,000 founding rider spots creates clear scarcity",
+      "opportunity": "Add real-time spot counter in waitlist section",
+      "priority": "high",
+      "estimated_impact": "Increases conversion by 5-15%"
+    },
+    {
+      "category": "Social Proof",
+      "current_strength": "Ticker messages show real user activity",
+      "opportunity": "Add testimonials or micro-reviews on feature sections",
+      "priority": "medium",
+      "estimated_impact": "Increases trust and engagement"
+    },
+    {
+      "category": "Ownership Psychology",
+      "current_strength": "Heavy use of 'yours' throughout site",
+      "opportunity": "Strengthen with unique capability statements vs competitors",
+      "priority": "high",
+      "estimated_impact": "Differentiates product positioning"
+    },
+    {
+      "category": "Data Privacy",
+      "current_strength": "Mentioned in stats and footer",
+      "opportunity": "Move privacy guarantee earlier in hero section",
+      "priority": "medium",
+      "estimated_impact": "Increases trust and addresses concerns earlier"
+    }
+  ]
+}

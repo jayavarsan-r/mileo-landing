@@ -4,27 +4,27 @@ const CHIPS = [
   {
     date: 'APR 14, 2022 · 6:43 AM',
     route: 'Coorg Circuit',
-    sub: '247 km · yours forever',
+    sub: '247 km · part of your story forever',
     cls: 'chip-tl', delay: 0.15,
   },
   {
-    date: 'FIRST CLAIMED ROAD ↗',
+    date: 'FIRST EXPLORED ROAD ↗',
     route: 'Your milestone',
-    sub: 'The moment you went gold',
+    sub: 'The moment your world started opening up',
     cls: 'chip-tr', delay: 0.30,
   },
   {
-    date: 'YOUR LONGEST RIDE',
-    route: '847 km non-stop',
-    sub: 'Still your record',
+    date: 'YOUR LONGEST JOURNEY',
+    route: '847 km',
+    sub: 'Still your personal best',
     cls: 'chip-bl', delay: 0.50,
   },
 ]
 
 const CLAIMS = [
-  { label: 'Record',  desc: 'Every road, every boundary — captured automatically as you ride.' },
-  { label: 'Claim',   desc: 'Territories glow gold the moment you cross them. Yours forever.' },
-  { label: 'Revisit', desc: "Go back to any ride, any road, any moment — anytime." },
+  { label: 'Record',  desc: 'Every road, every place — captured automatically as you move through your world.' },
+  { label: 'Discover', desc: 'New places light up the moment you arrive. Part of your map forever.' },
+  { label: 'Relive', desc: "Go back to any journey, any road, any memory — anytime." },
 ]
 
 export default function DiarySection() {
@@ -35,14 +35,14 @@ export default function DiarySection() {
       <div className="ds-bg-glow" aria-hidden="true"/>
 
       <div className="ds-headline" data-animate>
-        <p className="ds-eyebrow">Your riding life, preserved</p>
+        <p className="ds-eyebrow">Your explored life, preserved</p>
         <h2 className="ds-h">
-          You'll forget.<br/>RoadClaim<br/><span className="ds-acc">won't.</span>
+          You'll forget.<br/><span className="ds-acc">Mileo won't.</span>
         </h2>
         <p className="ds-sub">
-          Every road you've ever ridden — the exact route, the exact moment,<br/>
+          Every road you've ever travelled — the exact route, the exact moment,<br/>
           the exact time. Captured automatically. Yours to relive, forever.<br/>
-          Even the rides you've already forgotten.
+          Even the journeys you've already forgotten.
         </p>
       </div>
 

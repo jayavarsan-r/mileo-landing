@@ -2,10 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { trackClick } from '../lib/supabase'
 
 const TICKER_MESSAGES = [
-  'Ravi just claimed Kodagu District — 14 new roads',
-  "Priya's territory coverage crossed 30%",
-  'Arjun completed the Coorg Circuit — 847 km',
-  'Meera claimed an Uncharted territory in Arunachal Pradesh',
+  'Arjun uncovered 23 new streets this weekend',
+  "Priya just crossed 42% of Chennai explored",
+  'Meera rediscovered a ride from 2022',
+  'Rahul unlocked a hidden route near Munnar',
+  'Kavin explored 312 km this month',
+  'Someone just uncovered a new district in Kerala',
+  'A new memory was added to Coorg Circuit',
+  'Ravi completed his first exploration streak',
 ]
 
 function PhoneMockup() {
@@ -55,18 +59,18 @@ function PhoneMockup() {
 
         <div className="phone-stats-bar">
           <div className="phone-stat">
-            <span className="phone-stat-value">47</span>
-            <span className="phone-stat-label">Districts</span>
+            <span className="phone-stat-value">68%</span>
+            <span className="phone-stat-label">of Chennai</span>
           </div>
           <div className="phone-stat-divider" />
           <div className="phone-stat">
-            <span className="phone-stat-value">6</span>
-            <span className="phone-stat-label">States</span>
+            <span className="phone-stat-value">412</span>
+            <span className="phone-stat-label">roads</span>
           </div>
           <div className="phone-stat-divider" />
           <div className="phone-stat">
-            <span className="phone-stat-value">5.8%</span>
-            <span className="phone-stat-label">World</span>
+            <span className="phone-stat-value">14</span>
+            <span className="phone-stat-label">this month</span>
           </div>
         </div>
       </div>
@@ -158,26 +162,26 @@ export default function Hero({ onWaitlistClick }) {
         <div className="hero-text">
           <div className="hero-eyebrow">
             <span className="hero-eyebrow-dot" />
-            Now in development
+            Now building the future of exploration
           </div>
 
           <h1 className="hero-headline">
-            Every road you ride.<br />
-            <span className="hero-headline-accent">Permanently</span> yours.
+            Track, complete, and<br />
+            <span className="hero-headline-accent">relive</span> your world.
           </h1>
 
           <p className="hero-sub">
-            RoadClaim automatically tracks every road you ride and fills your
-            personal map with the territory you have explored. Your coverage.
-            Your conquest. Your identity as a rider.
+            Mileo automatically maps your journeys, uncovers the places you've explored,
+            and turns your movement through the world into a living story of memories,
+            progression, and discovery.
           </p>
 
           <div className="hero-ctas">
             <button className="btn-primary" onClick={handleCTA}>
-              Join the Waitlist
+              Claim Early Explorer Access
             </button>
             <button className="btn-secondary" onClick={scrollToHow}>
-              See How It Works
+              See Your World Unfold
             </button>
           </div>
 

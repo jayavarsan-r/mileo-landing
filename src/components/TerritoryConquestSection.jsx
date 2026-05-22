@@ -47,8 +47,8 @@ export default function TerritoryConquestSection() {
               </svg>
             </div>
             <div>
-              <div className="conquest-toast-title">New territory claimed</div>
-              <div className="conquest-toast-sub">Mountain District · Worldwide</div>
+              <div className="conquest-toast-title">New place discovered</div>
+              <div className="conquest-toast-sub">Added to your exploration map</div>
             </div>
           </div>
         </div>
@@ -56,21 +56,19 @@ export default function TerritoryConquestSection() {
         <div className="feature-text">
           <div className="section-eyebrow" data-animate>
             <span className="eyebrow-dot" />
-            Territorial Conquest
+            Exploration Progression
           </div>
           <h2 className="feature-headline" data-animate data-delay="80">
-            Claim every district you cross. Keep it forever.
+            Turn every journey into progression.
           </h2>
           <p className="feature-body" data-animate data-delay="160">
-            The moment your GPS track crosses a district boundary for the first
-            time, that territory fills with your colour. Organic boundary shapes
-            — not hexagons. Not grids. The actual irregular shape of the place
-            you just conquered.
+            The moment you travel through a new area, it becomes part of your personal exploration map. Real boundaries, real shapes — the actual places you've experienced,
+            not abstract grids. Watch your explored world grow with every journey.
           </p>
           <div className="rarity-strip" data-animate data-delay="240">
-            <span className="rarity-pill uncharted">Uncharted — fewer than 10 riders</span>
-            <span className="rarity-pill">Rare — fewer than 50 riders</span>
-            <span className="rarity-pill">Explored — fewer than 500 riders</span>
+            <span className="rarity-pill uncharted">Hidden Gem — fewer than 10 explorers</span>
+            <span className="rarity-pill">Rare Find — fewer than 50 explorers</span>
+            <span className="rarity-pill">Explored — fewer than 500 explorers</span>
           </div>
         </div>
       </div>

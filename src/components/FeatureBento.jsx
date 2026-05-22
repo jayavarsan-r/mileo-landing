@@ -1,23 +1,23 @@
 const FEATURES = [
   {
     n: '01',
-    name: 'Roads',
-    stat: 'every road. yours.',
-    desc: 'GPS matched to real road geometry. Every segment you ride glows permanently on your map — exact, not approximate. Your routes become your identity.',
+    name: 'Journeys',
+    stat: 'every road. remembered.',
+    desc: 'GPS matched to real road geometry. Every segment you travel glows on your personal map — exact, not approximate. Your routes become your story.',
     img: '/images/gr5.jpeg',
   },
   {
     n: '02',
-    name: 'Territories',
-    stat: 'claim every boundary',
-    desc: 'Cross a district boundary and it\'s claimed instantly — forever. 3,500+ territories worldwide waiting to be owned. Watch your empire grow with every ride.',
+    name: 'Exploration',
+    stat: 'uncover every place',
+    desc: 'Every district, neighbourhood, and hidden corner you visit gets added to your progression map. 3,500+ places worldwide waiting to be discovered. Watch your explored world grow with every journey.',
     img: '/images/gr2.jpg',
   },
   {
     n: '03',
-    name: 'Diary',
-    stat: 'your travel diary',
-    desc: 'Every journey automatically archived. Roads, territories, distance, time — all of it. Scroll back through years of rides. A record only you could have built.',
+    name: 'Memories',
+    stat: 'your exploration diary',
+    desc: 'Every journey automatically archived. Roads, places, distance, time — all of it. Scroll back through years of adventures. A story only you could have lived.',
     img: null,
   },
 ]
@@ -26,7 +26,7 @@ export default function FeatureBento() {
   return (
     <section className="bf-wrap" id="features">
       <div className="bf-inner">
-        <p className="bf-kicker" data-animate>What RoadClaim does</p>
+        <p className="bf-kicker" data-animate>What Mileo does</p>
         <div className="bf-rows">
           {FEATURES.map((f, i) => (
             <div key={f.n} className="bf-row" data-animate data-delay={String(i + 1)}>

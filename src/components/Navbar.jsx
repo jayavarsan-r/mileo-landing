@@ -21,16 +21,16 @@ export default function Navbar({ onWaitlistClick }) {
     <nav className={`nav${scrolled ? ' bg' : ''}`}>
       <div className="nav-logo">
         <span className="nav-logo-dot" />
-        RoadClaim
+        Mileo
       </div>
 
       <ul className="nav-links">
-        <li><a href="#features" onClick={e => { e.preventDefault(); scrollTo('features') }}>Features</a></li>
+        <li><a href="#features" onClick={e => { e.preventDefault(); scrollTo('features') }}>Explore</a></li>
         <li><a href="#how-it-works" onClick={e => { e.preventDefault(); scrollTo('how-it-works') }}>How It Works</a></li>
         <li><a href="#routes" onClick={e => { e.preventDefault(); scrollTo('routes') }}>Routes</a></li>
       </ul>
 
-      <button className="nav-btn" onClick={handleCTA}>Join the Waitlist</button>
+      <button className="nav-btn" onClick={handleCTA}>Claim Early Access</button>
     </nav>
   )
 }

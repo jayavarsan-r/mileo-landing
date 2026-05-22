@@ -5,9 +5,9 @@ export default function Footer() {
     <footer className="footer-wrap">
       <div className="footer-top">
         <div>
-          <div className="footer-logo">RoadClaim</div>
+          <div className="footer-logo">Mileo</div>
           <p className="footer-by">
-            Built by a CS student at VIT Chennai.<br />
+            Built by an explorer, for explorers.<br />
             Launching 2025.
           </p>
         </div>
@@ -17,10 +17,10 @@ export default function Footer() {
             <div>
               <div className="footer-col-head">App</div>
               <ul className="footer-links">
-                <li><a href="#features" onClick={e => { e.preventDefault(); go('features') }}>Features</a></li>
+                <li><a href="#features" onClick={e => { e.preventDefault(); go('features') }}>Explore</a></li>
                 <li><a href="#how-it-works" onClick={e => { e.preventDefault(); go('how-it-works') }}>How It Works</a></li>
                 <li><a href="#routes" onClick={e => { e.preventDefault(); go('routes') }}>Routes</a></li>
-                <li><a href="#waitlist" onClick={e => { e.preventDefault(); go('waitlist') }}>Waitlist</a></li>
+                <li><a href="#waitlist" onClick={e => { e.preventDefault(); go('waitlist') }}>Early Access</a></li>
               </ul>
             </div>
             <div>
@@ -34,7 +34,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <div className="footer-col-head">Follow the build</div>
+          <div className="footer-col-head">Follow the journey</div>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <a href="https://www.reddit.com/r/indianbikes/" target="_blank" rel="noopener noreferrer" className="footer-social-link">r/indianbikes</a>
             <a href="#" className="footer-social-link">LinkedIn</a>
@@ -43,8 +43,8 @@ export default function Footer() {
       </div>
 
       <p className="footer-legal">
-        RoadClaim is not affiliated with any mapping service or motorcycle brand.
-        All ride data is GPS-verified and stored securely.
+        Mileo is not affiliated with any mapping service or vehicle brand.
+        All journey data is GPS-verified and stored securely on your device.
       </p>
     </footer>
   )

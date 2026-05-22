@@ -49,7 +49,7 @@ function RideCard() {
 
       {/* Territories */}
       <div className="ride-card-territories">
-        <div className="ride-card-coverage">Added 2.1% to your territory coverage</div>
+        <div className="ride-card-coverage">Added 2.1% to your exploration coverage</div>
         <div className="ride-card-pills">
           <span className="territory-pill">Kodagu</span>
           <span className="territory-pill">Hassan</span>
@@ -57,7 +57,7 @@ function RideCard() {
         </div>
         <div className="ride-card-footer">
           <span className="ride-card-handle">rharshavardhanan</span>
-          <span className="ride-card-brand">RoadClaim</span>
+          <span className="ride-card-brand">Mileo</span>
         </div>
       </div>
     </div>
@@ -78,11 +78,11 @@ export default function RideCardShowcase() {
             Journey Cards
           </div>
           <h2 className="ridecard-headline" data-animate data-delay="80">
-            Share the conquest, not just the photo.
+            Share the discovery, not just the moment.
           </h2>
           <p className="ridecard-body" data-animate data-delay="160">
-            After every ride, a shareable card is generated automatically. Your
-            route on a dark map. Your stats. Every new district you claimed.
+            After every journey, a shareable card is generated automatically. Your
+            route on a dark map. Your stats. Every new place you discovered.
             Ready before you reach home. One tap sends it to Instagram Stories
             or WhatsApp.
           </p>

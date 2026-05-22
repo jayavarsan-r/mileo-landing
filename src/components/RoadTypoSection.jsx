@@ -16,13 +16,13 @@ export default function RoadTypoSection() {
       <div className="cine-grain" style={{ opacity: 0.08, zIndex: 2 }} aria-hidden="true"/>
       <div className="rts-overlay" aria-hidden="true"/>
       <div className="rts-content" data-animate>
-        <span className="rts-tag">Every journey. Documented.</span>
+        <span className="rts-tag">Every journey. Remembered.</span>
         <h2 className="rts-h">
-          Your road.<br/>
+          Your world.<br/>
           <span className="rts-acc">Your story.</span>
         </h2>
         <p className="rts-sub">
-          RoadClaim turns every ride into a permanent chapter<br/>
+          Mileo turns every journey into a permanent chapter<br/>
           in the story of everywhere you've ever been.
         </p>
       </div>

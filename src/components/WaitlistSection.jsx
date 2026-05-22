@@ -3,9 +3,9 @@ import { addToWaitlist, trackClick } from '../lib/supabase'
 
 const PERKS = [
   'Free Pro for life',
-  '1,000 founding rider spots',
+  'One of 1,000 founding explorers',
   'Priority early access at launch',
-  'Your name in launch credits',
+  'Your name in our explorer credits',
 ]
 
 export default function WaitlistSection() {
@@ -31,15 +31,15 @@ export default function WaitlistSection() {
     return (
       <section className="wl2-wrap" id="waitlist">
         <div className="wl2-claimed" data-animate>
-          <span className="wl2-claimed-tag">Claim registered · Worldwide</span>
+          <span className="wl2-claimed-tag">Access registered · Worldwide</span>
           <h2 className="wl2-claimed-h">You're<br/><span className="wl2-claimed-acc">in.</span></h2>
           <p className="wl2-claimed-sub">
-            We'll reach out the moment RoadClaim launches in your area.<br/>
-            Your founding spot is reserved.
+            We'll reach out the moment Mileo launches in your area.<br/>
+            Your founding explorer spot is reserved.
           </p>
           <div className="wl2-claimed-badge">
-            <span className="wcb-label">FOUNDING RIDER</span>
-            <span className="wcb-brand">ROADCLAIM · BETA 2025</span>
+            <span className="wcb-label">FOUNDING EXPLORER</span>
+            <span className="wcb-brand">MILEO · EARLY ACCESS 2025</span>
           </div>
         </div>
       </section>
@@ -52,11 +52,11 @@ export default function WaitlistSection() {
 
         {/* ── Left: statement ── */}
         <div className="wl2-left" data-animate>
-          <p className="wl2-eyebrow">Founding Riders · 1,000 spots</p>
+          <p className="wl2-eyebrow">Early Explorers · 1,000 spots</p>
           <h2 className="wl2-h">
-            Claim<br/>
-            your<br/>
-            <span className="wl2-acc">world.</span>
+            Start<br/>
+            uncovering<br/>
+            <span className="wl2-acc">your world.</span>
           </h2>
           <ul className="wl2-perks">
             {PERKS.map((p, i) => (
@@ -65,7 +65,7 @@ export default function WaitlistSection() {
               </li>
             ))}
           </ul>
-          <p className="wl2-note">No spam. No noise. Just your spot.</p>
+          <p className="wl2-note">No spam. No noise. Just your place among the first explorers.</p>
         </div>
 
         {/* ── Right: interactive form ── */}
@@ -96,16 +96,16 @@ export default function WaitlistSection() {
               disabled={state === 'loading'}
             >
               {state === 'loading'
-                ? <><span className="wl2-btn-spinner"/>Claiming...</>
+                ? <><span className="wl2-btn-spinner"/>Joining...</>
                 : domain
-                  ? `Claim your territory →`
-                  : 'Claim your territory →'}
+                  ? `Join the first explorers →`
+                  : 'Join the first explorers →'}
             </button>
 
             <div className="wl2-meta">
-              <span>ROADCLAIM</span>
+              <span>MILEO</span>
               <span>·</span>
-              <span>BETA 2025</span>
+              <span>EARLY ACCESS 2025</span>
               <span>·</span>
               <span>WORLDWIDE</span>
             </div>
