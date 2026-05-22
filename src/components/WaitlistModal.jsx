@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { addToWaitlist, trackClick } from '../lib/supabase'
+import { logToSheets } from '../lib/sheets'
 
 const PERKS = [
   'Free Pro plan for life',
@@ -29,7 +30,11 @@ export default function WaitlistModal({ onClose }) {
     setState('loading'); setErr('')
     trackClick('modal_waitlist_submit')
     const res = await addToWaitlist(email.trim().toLowerCase())
-    if (res.success) { setState('success'); localStorage.setItem('rc_wl', '1') }
+    if (res.success) {
+      setState('success')
+      localStorage.setItem('rc_wl', '1')
+      logToSheets({ email: email.trim().toLowerCase(), source: 'modal' })
+    }
     else { setState('error'); setErr(res.error || 'Something went wrong. Try again.') }
   }
 
