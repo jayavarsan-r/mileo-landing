@@ -1,0 +1,147 @@
+<style>
+  .sys-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  .sys-box { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 16px; }
+  .sys-box-gold { background: rgba(212,200,74,0.06); border-color: rgba(212,200,74,0.2); }
+  .sys-label { font-family: monospace; font-size: 10px; color: #D4C84A; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .sys-val { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.6; }
+  .sys-val code { background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 3px; font-size: 11px; color: rgba(255,255,255,0.9); }
+  .layer-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .layer-row:last-child { border-bottom: none; }
+  .layer-z { font-family: monospace; font-size: 11px; width: 56px; flex-shrink: 0; }
+  .layer-bar { height: 4px; border-radius: 2px; flex-shrink: 0; }
+  .layer-name { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .layer-what { font-family: monospace; font-size: 10px; color: rgba(255,255,255,0.3); margin-left: auto; }
+  .section-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .section-row:last-child { border-bottom: none; }
+  .sec-name { font-family: monospace; font-size: 11px; color: rgba(255,255,255,0.85); width: 160px; flex-shrink: 0; }
+  .sec-tag { font-family: monospace; font-size: 10px; padding: 2px 6px; border-radius: 3px; flex-shrink: 0; }
+  .tag-pin { background: rgba(212,200,74,0.15); color: #D4C84A; }
+  .tag-par { background: rgba(0,219,154,0.12); color: #00DB9A; }
+  .tag-fade { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); }
+  .tag-slide { background: rgba(245,166,35,0.12); color: #F5A623; }
+  .sec-mouse { font-size: 11px; color: rgba(255,255,255,0.3); font-family: monospace; }
+  .pill { display: inline-block; font-family: monospace; font-size: 10px; padding: 2px 7px; border-radius: 10px; background: rgba(212,200,74,0.12); color: #D4C84A; margin: 2px; }
+</style>
+
+<h2>Global Motion System — CSS 3D Stage</h2>
+<p class="subtitle">One GSAP ScrollTrigger context. One perspective. Every section a plane in the same world.</p>
+
+<div class="sys-grid">
+
+  <div class="sys-box sys-box-gold">
+    <div class="sys-label">3D STAGE SETUP</div>
+    <div class="sys-val">
+      <code>html { perspective: 1400px }</code><br/>
+      <code>sections { transform-style: preserve-3d }</code><br/><br/>
+      This creates one persistent 3D viewport. Every section's layers can live at real Z depths — no per-component hackery.
+    </div>
+  </div>
+
+  <div class="sys-box sys-box-gold">
+    <div class="sys-label">MOUSE TRACKING</div>
+    <div class="sys-val">
+      <code>gsap.quickTo</code> on <code>--mx</code> / <code>--my</code> CSS vars.<br/><br/>
+      Single <code>pointermove</code> listener on <code>document</code>. Duration <code>0.6s</code>, ease <code>power2.out</code>. Hero topo overlay + phone mockup read these vars for a gentle head-tracking parallax (±12px x, ±8px y).
+    </div>
+  </div>
+
+  <div class="sys-box" style="grid-column: 1/-1">
+    <div class="sys-label">DEPTH LAYER HIERARCHY (global)</div>
+    <div class="layer-row"><span class="layer-z" style="color:#D4C84A">Z +120</span><div class="layer-bar" style="width:72px;background:#D4C84A"></div><span class="layer-name">CTAs, form, primary text</span><span class="layer-what">ALWAYS NEAREST</span></div>
+    <div class="layer-row"><span class="layer-z" style="color:rgba(212,200,74,0.7)">Z +60</span><div class="layer-bar" style="width:56px;background:rgba(212,200,74,0.6)"></div><span class="layer-name">Phone mockup, memory chips, stat numbers</span><span class="layer-what">FOREGROUND OBJECTS</span></div>
+    <div class="layer-row"><span class="layer-z" style="color:rgba(212,200,74,0.4)">Z +20</span><div class="layer-bar" style="width:40px;background:rgba(212,200,74,0.3)"></div><span class="layer-name">Section subtext, secondary UI</span><span class="layer-what">MID-FOREGROUND</span></div>
+    <div class="layer-row"><span class="layer-z" style="color:rgba(255,255,255,0.4)">Z 0</span><div class="layer-bar" style="width:28px;background:rgba(255,255,255,0.25)"></div><span class="layer-name">Road paths, map grid, glow overlays</span><span class="layer-what">WORLD PLANE</span></div>
+    <div class="layer-row"><span class="layer-z" style="color:rgba(255,255,255,0.25)">Z −80</span><div class="layer-bar" style="width:18px;background:rgba(255,255,255,0.12)"></div><span class="layer-name">Topo contours, grain, vignette</span><span class="layer-what">ATMOSPHERE</span></div>
+    <div class="layer-row"><span class="layer-z" style="color:rgba(255,255,255,0.15)">Z −180</span><div class="layer-bar" style="width:10px;background:rgba(255,255,255,0.06)"></div><span class="layer-name">Video backgrounds, sky</span><span class="layer-what">INFINITE BACKGROUND</span></div>
+  </div>
+
+  <div class="sys-box" style="grid-column: 1/-1">
+    <div class="sys-label">PER-SECTION SCROLL BEHAVIOR</div>
+    <div class="section-row">
+      <span class="sec-name">ScrollVideoHero</span>
+      <span class="sec-tag tag-pin">PIN 820vh</span>
+      <span class="sec-tag tag-par">3-layer Z</span>
+      <span class="sec-mouse">mouse: topo + phone ±12px</span>
+    </div>
+    <div class="section-row">
+      <span class="sec-name">EditorialBreak</span>
+      <span class="sec-tag tag-par">parallax 3-layer</span>
+      <span class="sec-tag tag-fade">text fade-up</span>
+      <span class="sec-mouse">video scale 1.08→1.0</span>
+    </div>
+    <div class="section-row">
+      <span class="sec-name">StatsStrip</span>
+      <span class="sec-tag tag-slide">stagger entrance</span>
+      <span class="sec-tag tag-fade">count-up</span>
+      <span class="sec-mouse">gold rule draws left→right</span>
+    </div>
+    <div class="section-row">
+      <span class="sec-name">DiarySection</span>
+      <span class="sec-tag tag-pin">PIN 150vh</span>
+      <span class="sec-tag tag-par">chips Z-depth</span>
+      <span class="sec-mouse">phone rotateY 8°→0° on scroll</span>
+    </div>
+    <div class="section-row">
+      <span class="sec-name">RoadTypoSection</span>
+      <span class="sec-tag tag-par">parallax 3-layer</span>
+      <span class="sec-tag tag-slide">word-split slide</span>
+      <span class="sec-mouse">text stagger 40ms/word</span>
+    </div>
+    <div class="section-row">
+      <span class="sec-name">FeatureBento</span>
+      <span class="sec-tag tag-slide">alt-side entrance</span>
+      <span class="sec-tag tag-par">image Y parallax</span>
+      <span class="sec-mouse">hover: card 3D tilt</span>
+    </div>
+    <div class="section-row">
+      <span class="sec-name">HowItWorks</span>
+      <span class="sec-tag tag-slide">horizontal slide</span>
+      <span class="sec-tag tag-fade">ridelog line draw</span>
+      <span class="sec-mouse">timeline connector draws</span>
+    </div>
+    <div class="section-row">
+      <span class="sec-name">Marquee</span>
+      <span class="sec-tag tag-par">rotateX −3°</span>
+      <span class="sec-tag tag-fade">speed ramp on enter</span>
+      <span class="sec-mouse">CSS 3D stage tilt</span>
+    </div>
+    <div class="section-row">
+      <span class="sec-name">WaitlistSection</span>
+      <span class="sec-tag tag-slide">word stagger</span>
+      <span class="sec-tag tag-fade">radial glow expand</span>
+      <span class="sec-mouse">form slides up after headline</span>
+    </div>
+  </div>
+
+  <div class="sys-box">
+    <div class="sys-label">TRANSITION SYSTEM ("world opening up")</div>
+    <div class="sys-val">
+      Outgoing section: <code>scale 1.0 → 1.04</code> + <code>opacity → 0</code><br/>
+      Incoming section: <code>scale 0.96 → 1.0</code> + <code>opacity 0 → 1</code><br/><br/>
+      Feels like the camera is pushing into the next scene rather than the page scrolling. GSAP ScrollTrigger <code>scrub: 1.2</code> for inertia.
+    </div>
+  </div>
+
+  <div class="sys-box">
+    <div class="sys-label">MOBILE (prefers-reduced-motion)</div>
+    <div class="sys-val">
+      <code>@media (prefers-reduced-motion)</code> removes all transforms, perspective, and parallax. Fade-in only.<br/><br/>
+      Mobile without reduced-motion: perspective disabled, parallax speed capped at 0.08x, no mouse tracking, pin sections replaced with normal scroll.
+    </div>
+  </div>
+
+  <div class="sys-box sys-box-gold" style="grid-column:1/-1">
+    <div class="sys-label">NEW DEPENDENCIES</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">
+      <span class="pill">gsap@3.x</span>
+      <span class="pill">@gsap/ScrollTrigger</span>
+      <span class="pill">@gsap/ScrollSmoother (optional)</span>
+    </div>
+    <div class="sys-val" style="margin-top:10px">
+      GSAP core + ScrollTrigger is ~50kb gzipped. ScrollSmoother adds smooth inertia scrolling (Apple-style) but requires a wrapper DOM change — include only if we want that feel. Current custom <code>useParallax</code> hook and per-component scroll listeners are all removed.
+    </div>
+  </div>
+
+</div>
+
+<p style="margin-top:20px;font-size:13px;color:rgba(255,255,255,0.45);text-align:center">Does this global system look right? Next: section-by-section motion design.</p>

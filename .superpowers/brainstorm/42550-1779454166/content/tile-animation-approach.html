@@ -1,0 +1,204 @@
+<h2>How should the 3 tiles animate in?</h2>
+<p class="subtitle">Pick the scroll effect that feels right for Journeys · Exploration · Memories</p>
+
+<style>
+  .demo-row {
+    background: #0D1117;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 12px;
+    min-height: 80px;
+  }
+  .demo-label {
+    font-size: 11px;
+    font-family: monospace;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+    width: 28px;
+  }
+  .demo-name {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: #fff;
+    flex: 1;
+  }
+  .demo-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+    max-width: 200px;
+  }
+  .demo-border { border-top: 1px solid rgba(255,255,255,0.08); }
+  .anim-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-family: monospace;
+    letter-spacing: 0.12em;
+    color: #D4C84A;
+    background: rgba(212,200,74,0.1);
+    border: 1px solid rgba(212,200,74,0.25);
+    border-radius: 3px;
+    padding: 3px 8px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .preview-wrap {
+    background: #080B0E;
+    border-radius: 6px;
+    padding: 16px;
+    overflow: hidden;
+    position: relative;
+  }
+  .preview-label {
+    font-size: 10px;
+    font-family: monospace;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.25);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  /* Option A: drop from top, staggered */
+  @keyframes dropIn {
+    from { opacity: 0; transform: translateY(-40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .opt-a .tile-row { animation: dropIn 0.55s cubic-bezier(0.2,0,0,1) both; }
+  .opt-a .tile-row:nth-child(2) { animation-delay: 0.12s; }
+  .opt-a .tile-row:nth-child(3) { animation-delay: 0.24s; }
+
+  /* Option B: drop AND scale from top */
+  @keyframes dropScale {
+    from { opacity: 0; transform: translateY(-60px) scaleY(0.8); }
+    to   { opacity: 1; transform: translateY(0) scaleY(1); }
+  }
+  .opt-b .tile-row { animation: dropScale 0.65s cubic-bezier(0.2,0,0,1) both; }
+  .opt-b .tile-row:nth-child(2) { animation-delay: 0.15s; }
+  .opt-b .tile-row:nth-child(3) { animation-delay: 0.30s; }
+
+  /* Option C: parallax scroll depth — different speeds */
+  @keyframes parallaxDrop1 {
+    from { opacity: 0; transform: translateY(-80px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes parallaxDrop2 {
+    from { opacity: 0; transform: translateY(-50px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes parallaxDrop3 {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .opt-c .tile-row:nth-child(1) { animation: parallaxDrop1 0.7s cubic-bezier(0.2,0,0,1) both; }
+  .opt-c .tile-row:nth-child(2) { animation: parallaxDrop2 0.7s cubic-bezier(0.2,0,0,1) 0.1s both; }
+  .opt-c .tile-row:nth-child(3) { animation: parallaxDrop3 0.7s cubic-bezier(0.2,0,0,1) 0.2s both; }
+
+  .tile-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .tile-num {
+    font-size: 10px;
+    font-family: monospace;
+    color: rgba(255,255,255,0.2);
+    width: 22px;
+  }
+  .tile-name {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #fff;
+    flex: 1;
+  }
+  .tile-stat {
+    font-size: 9px;
+    font-family: monospace;
+    color: #D4C84A;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.65;
+  }
+
+  /* replay button */
+  .replay-btn {
+    display: inline-block;
+    font-size: 10px;
+    font-family: monospace;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 3px;
+    padding: 4px 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+  .replay-btn:hover { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); }
+</style>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Drop from top · staggered</h3>
+      <p>Each tile slides down from above, one after the other as the section enters the viewport. Clean, editorial, matches the existing site feel.</p>
+      <div class="preview-wrap opt-a" id="previewA">
+        <div class="preview-label">Preview ↓</div>
+        <div class="tile-row"><span class="tile-num">01</span><span class="tile-name">Journeys</span><span class="tile-stat">every road. remembered.</span></div>
+        <div class="tile-row"><span class="tile-num">02</span><span class="tile-name">Exploration</span><span class="tile-stat">uncover every place</span></div>
+        <div class="tile-row"><span class="tile-num">03</span><span class="tile-name">Memories</span><span class="tile-stat">your exploration diary</span></div>
+      </div>
+      <button class="replay-btn" onclick="event.stopPropagation(); replayAnim('previewA','opt-a')">↺ Replay</button>
+      <span class="anim-tag">Recommended</span>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Drop + scale · dramatic</h3>
+      <p>Tiles fall from top AND squish into place on arrival. More physical, heavier impact. Great if you want each tile to feel like it's landing.</p>
+      <div class="preview-wrap opt-b" id="previewB">
+        <div class="preview-label">Preview ↓</div>
+        <div class="tile-row"><span class="tile-num">01</span><span class="tile-name">Journeys</span><span class="tile-stat">every road. remembered.</span></div>
+        <div class="tile-row"><span class="tile-num">02</span><span class="tile-name">Exploration</span><span class="tile-stat">uncover every place</span></div>
+        <div class="tile-row"><span class="tile-num">03</span><span class="tile-name">Memories</span><span class="tile-stat">your exploration diary</span></div>
+      </div>
+      <button class="replay-btn" onclick="event.stopPropagation(); replayAnim('previewB','opt-b')">↺ Replay</button>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Parallax depth · cascade</h3>
+      <p>Tile 1 drops furthest, tile 3 barely moves — like a parallax depth effect. Creates a sense of layers and dimension as you scroll in.</p>
+      <div class="preview-wrap opt-c" id="previewC">
+        <div class="preview-label">Preview ↓</div>
+        <div class="tile-row"><span class="tile-num">01</span><span class="tile-name">Journeys</span><span class="tile-stat">every road. remembered.</span></div>
+        <div class="tile-row"><span class="tile-num">02</span><span class="tile-name">Exploration</span><span class="tile-stat">uncover every place</span></div>
+        <div class="tile-row"><span class="tile-num">03</span><span class="tile-name">Memories</span><span class="tile-stat">your exploration diary</span></div>
+      </div>
+      <button class="replay-btn" onclick="event.stopPropagation(); replayAnim('previewC','opt-c')">↺ Replay</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function replayAnim(previewId, className) {
+  const el = document.getElementById(previewId);
+  el.classList.remove(className);
+  void el.offsetWidth;
+  el.classList.add(className);
+}
+</script>

@@ -1,0 +1,83 @@
+<h2>3 Motion System Architectures</h2>
+<p class="subtitle">Each approach uses GSAP ScrollTrigger as the backbone. The difference is how deep the 3D goes.</p>
+
+<div class="options">
+
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>CSS 3D Stage</h3>
+      <p><strong>Recommended</strong> — <code>perspective</code> on the page root. Sections exist as planes in true 3D space at different <code>translateZ</code> depths. GSAP ScrollTrigger scrubs each section's timeline. Mouse tracking on hero via GSAP <code>quickTo</code>. Map glows animate via SVG <code>strokeDashoffset</code>. Ticker floats via <code>rotateX</code> tilt.</p>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <span style="background:rgba(212,200,74,0.15);color:#D4C84A;padding:3px 8px;border-radius:4px;font-size:11px;font-family:monospace">WOW: 8/10</span>
+        <span style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);padding:3px 8px;border-radius:4px;font-size:11px;font-family:monospace">COMPLEXITY: 7/10</span>
+        <span style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);padding:3px 8px;border-radius:4px;font-size:11px;font-family:monospace">NO WEBGL</span>
+        <span style="background:rgba(0,219,154,0.15);color:#00DB9A;padding:3px 8px;border-radius:4px;font-size:11px;font-family:monospace">MOBILE SAFE</span>
+      </div>
+      <div style="margin-top:14px;padding:12px;background:rgba(255,255,255,0.04);border-radius:6px;border:1px solid rgba(255,255,255,0.08)">
+        <div style="font-size:11px;font-family:monospace;color:rgba(255,255,255,0.4);margin-bottom:6px">DEPTH STACK (Z-axis)</div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:60px;height:6px;background:#D4C84A;border-radius:2px"></div><span style="font-size:11px;font-family:monospace;color:rgba(255,255,255,0.5)">Z+100 — Text / CTA</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:48px;height:6px;background:rgba(212,200,74,0.5);border-radius:2px"></div><span style="font-size:11px;font-family:monospace;color:rgba(255,255,255,0.5)">Z+50 — Phone / Map UI</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:36px;height:6px;background:rgba(212,200,74,0.25);border-radius:2px"></div><span style="font-size:11px;font-family:monospace;color:rgba(255,255,255,0.5)">Z+0 — Midground roads</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:24px;height:6px;background:rgba(255,255,255,0.15);border-radius:2px"></div><span style="font-size:11px;font-family:monospace;color:rgba(255,255,255,0.5)">Z-100 — Topo / grain</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:6px;background:rgba(255,255,255,0.06);border-radius:2px"></div><span style="font-size:11px;font-family:monospace;color:rgba(255,255,255,0.5)">Z-200 — Video / sky</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Multi-Speed Parallax</h3>
+      <p>Classic parallax — no CSS 3D. Each layer scrolls at a different speed multiplier. GSAP ScrollTrigger drives Y offsets. Simpler mental model, no perspective distortion, no motion-sickness risk. Map section uses Canvas for the glowing path draw.</p>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <span style="background:rgba(212,200,74,0.15);color:#D4C84A;padding:3px 8px;border-radius:4px;font-size:11px;font-family:monospace">WOW: 6/10</span>
+        <span style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);padding:3px 8px;border-radius:4px;font-size:11px;font-family:monospace">COMPLEXITY: 5/10</span>
+        <span style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);padding:3px 8px;border-radius:4px;font-size:11px;font-family:monospace">NO WEBGL</span>
+        <span style="background:rgba(0,219,154,0.15);color:#00DB9A;padding:3px 8px;border-radius:4px;font-size:11px;font-family:monospace">MOBILE SAFE</span>
+      </div>
+      <div style="margin-top:14px;padding:12px;background:rgba(255,255,255,0.04);border-radius:6px;border:1px solid rgba(255,255,255,0.08)">
+        <div style="font-size:11px;font-family:monospace;color:rgba(255,255,255,0.4);margin-bottom:6px">SPEED LAYERS (scroll multiplier)</div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:70px;height:6px;background:#D4C84A;border-radius:2px"></div><span style="font-size:11px;font-family:monospace;color:rgba(255,255,255,0.5)">1.0x — Text (locked)</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:56px;height:6px;background:rgba(212,200,74,0.5);border-radius:2px"></div><span style="font-size:11px;font-family:monospace;color:rgba(255,255,255,0.5)">0.8x — UI elements</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:40px;height:6px;background:rgba(212,200,74,0.25);border-radius:2px"></div><span style="font-size:11px;font-family:monospace;color:rgba(255,255,255,0.5)">0.5x — Video / images</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:24px;height:6px;background:rgba(255,255,255,0.15);border-radius:2px"></div><span style="font-size:11px;font-family:monospace;color:rgba(255,255,255,0.5)">0.25x — Background</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Pinned Cinematic Scenes</h3>
+      <p>Each section is a ScrollTrigger <strong>pin</strong> — the viewport locks while the scene plays out. Content animates in layers within the pinned frame. Three.js for the map/roads section — glowing paths rendered in WebGL. The most filmic feel but total page height becomes very long.</p>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <span style="background:rgba(212,200,74,0.15);color:#D4C84A;padding:3px 8px;border-radius:4px;font-size:11px;font-family:monospace">WOW: 9/10</span>
+        <span style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);padding:3px 8px;border-radius:4px;font-size:11px;font-family:monospace">COMPLEXITY: 9/10</span>
+        <span style="background:rgba(245,166,35,0.2);color:#F5A623;padding:3px 8px;border-radius:4px;font-size:11px;font-family:monospace">WEBGL (map)</span>
+        <span style="background:rgba(245,166,35,0.15);color:#F5A623;padding:3px 8px;border-radius:4px;font-size:11px;font-family:monospace">MOBILE: REDUCED</span>
+      </div>
+      <div style="margin-top:14px;padding:12px;background:rgba(255,255,255,0.04);border-radius:6px;border:1px solid rgba(255,255,255,0.08)">
+        <div style="font-size:11px;font-family:monospace;color:rgba(255,255,255,0.4);margin-bottom:6px">SCROLL NARRATIVE (pinned chapters)</div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;background:#D4C84A;border-radius:2px;flex-shrink:0"></div><span style="font-size:11px;font-family:monospace;color:rgba(255,255,255,0.5)">Pin 1 — Hero (video + beats)</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;background:rgba(212,200,74,0.5);border-radius:2px;flex-shrink:0"></div><span style="font-size:11px;font-family:monospace;color:rgba(255,255,255,0.5)">Pin 2 — Map reveal (WebGL)</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;background:rgba(212,200,74,0.25);border-radius:2px;flex-shrink:0"></div><span style="font-size:11px;font-family:monospace;color:rgba(255,255,255,0.5)">Pin 3 — Memory diary</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;background:rgba(255,255,255,0.15);border-radius:2px;flex-shrink:0"></div><span style="font-size:11px;font-family:monospace;color:rgba(255,255,255,0.5)">Pin 4 — Identity / CTA</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div style="margin-top:24px;padding:16px;background:rgba(212,200,74,0.06);border:1px solid rgba(212,200,74,0.2);border-radius:8px">
+  <div style="font-size:11px;font-family:monospace;color:#D4C84A;margin-bottom:6px">MY RECOMMENDATION</div>
+  <p style="font-size:14px;color:rgba(255,255,255,0.7);line-height:1.5">
+    <strong style="color:white">A + selective C:</strong> CSS 3D Stage as the default system, with ScrollTrigger pinned scenes for 2 high-impact moments — the ScrollVideoHero (already pinned in spirit) and the DiarySection phone reveal. This keeps the page fast, avoids the "infinite scroll fatigue" of pinning everything, and still hits cinematic.
+  </p>
+</div>

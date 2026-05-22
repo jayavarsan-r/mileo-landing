@@ -1,0 +1,167 @@
+<style>
+  .sec-block { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+  .sec-block-gold { border-color: rgba(212,200,74,0.25); background: rgba(212,200,74,0.04); }
+  .sec-title { font-size: 18px; font-weight: 700; color: white; margin-bottom: 4px; }
+  .sec-emotion { font-family: monospace; font-size: 10px; color: #D4C84A; letter-spacing: 0.1em; margin-bottom: 14px; }
+  .layer-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .layer-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 10px; }
+  .lc-z { font-family: monospace; font-size: 10px; color: rgba(255,255,255,0.35); margin-bottom: 4px; }
+  .lc-name { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.85); margin-bottom: 4px; }
+  .lc-desc { font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+  .trigger-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .trigger-pill { font-family: monospace; font-size: 10px; padding: 3px 8px; border-radius: 10px; }
+  .tp-scroll { background: rgba(212,200,74,0.12); color: #D4C84A; }
+  .tp-mouse { background: rgba(0,219,154,0.1); color: #00DB9A; }
+  .tp-enter { background: rgba(245,166,35,0.1); color: #F5A623; }
+  .tp-hover { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); }
+  .tech-line { font-family: monospace; font-size: 11px; color: rgba(255,255,255,0.5); padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; }
+  .tech-line:last-child { border-bottom: none; }
+  .tech-tag { font-size: 10px; padding: 2px 6px; border-radius: 3px; background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.4); }
+  .score-row { display: flex; gap: 12px; margin-top: 12px; }
+  .score { text-align: center; }
+  .score-n { font-size: 22px; font-weight: 800; color: #D4C84A; }
+  .score-l { font-family: monospace; font-size: 9px; color: rgba(255,255,255,0.3); }
+  .divider { width: 1px; background: rgba(255,255,255,0.07); }
+  .new-badge { display: inline-block; font-family: monospace; font-size: 9px; padding: 1px 5px; border-radius: 3px; background: rgba(0,219,154,0.15); color: #00DB9A; margin-left: 6px; vertical-align: middle; }
+  .existing-badge { display: inline-block; font-family: monospace; font-size: 9px; padding: 1px 5px; border-radius: 3px; background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.4); margin-left: 6px; vertical-align: middle; }
+  .beat-list { margin: 10px 0; }
+  .beat-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .beat-item:last-child { border-bottom: none; }
+  .beat-pct { font-family: monospace; font-size: 10px; color: #D4C84A; width: 70px; flex-shrink: 0; padding-top: 2px; }
+  .beat-desc { font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.5; }
+  .beat-new { font-family: monospace; font-size: 10px; color: #00DB9A; }
+</style>
+
+<h2>Sections 1–3: Hero → Curiosity Hook</h2>
+<p class="subtitle">The first world you pull the user into — cinematic dread, then wonder, then grounding.</p>
+
+<!-- ═══════════════════════════════════════════════ HERO -->
+<div class="sec-block sec-block-gold">
+  <div class="sec-title">01 — ScrollVideoHero <span class="existing-badge">MIGRATE TO GSAP</span></div>
+  <div class="sec-emotion">EMOTION TARGET → "I am entering something. This is mine."</div>
+
+  <div class="layer-grid">
+    <div class="layer-card">
+      <div class="lc-z">Z −180 · BACKGROUND</div>
+      <div class="lc-name">Video + gr2 poster</div>
+      <div class="lc-desc">Grayscale→contrast push on scroll. Scale 1.0→1.10 over full pin. Parallax speed 0.06x — barely moves, feels infinite.</div>
+    </div>
+    <div class="layer-card">
+      <div class="lc-z">Z −80 · ATMOSPHERE</div>
+      <div class="lc-name">Topo overlay + grain</div>
+      <div class="lc-desc">Mouse-tracked: <code>translateX(mx×0.4) translateY(my×0.3)</code>. Grain opacity 0.06→0.24. This layer "breathes" as the pointer moves. <span class="new-badge">NEW</span></div>
+    </div>
+    <div class="layer-card">
+      <div class="lc-z">Z +60 · FOREGROUND</div>
+      <div class="lc-name">Phone mockup</div>
+      <div class="lc-desc">Mouse-tracked: <code>rotateY(mx×3deg) rotateX(my×−2deg)</code>. Feels like a physical object in your hand. <span class="new-badge">NEW</span></div>
+    </div>
+  </div>
+
+  <div style="margin: 14px 0 6px; font-family: monospace; font-size: 10px; color: rgba(255,255,255,0.35);">SCROLL BEATS — GSAP SCRUBBED TIMELINE (0→1 progress)</div>
+  <div class="beat-list">
+    <div class="beat-item">
+      <span class="beat-pct">0.00→0.08</span>
+      <div class="beat-desc">Corner labels fade in. Ticker appears at <code>rotateX(−8deg) Z+40</code> — floating signage. <span class="beat-new">NEW: 3D ticker tilt</span></div>
+    </div>
+    <div class="beat-item">
+      <span class="beat-pct">0.08→0.42</span>
+      <div class="beat-desc">Beat 1: "847 KM" slides in from left. <span class="beat-new">NEW: enters from Z−60 → Z0 (depth approach)</span></div>
+    </div>
+    <div class="beat-item">
+      <span class="beat-pct">0.38→0.66</span>
+      <div class="beat-desc">Beat 2: "09 TERRITORIES" from right. Same Z approach. Beat 1 exits back into Z−60.</div>
+    </div>
+    <div class="beat-item">
+      <span class="beat-pct">0.62→0.82</span>
+      <div class="beat-desc">Beat 3: "EVERY ROAD." — words enter with 30ms stagger, each word from Y+20. <span class="beat-new">NEW: word-split stagger</span></div>
+    </div>
+    <div class="beat-item">
+      <span class="beat-pct">0.80→1.00</span>
+      <div class="beat-desc">Beat 4: "ROADCLAIM" scales 0.88→5.2 (existing). <span class="beat-new">NEW: scale origin shifts to cursor position</span> so it expands toward where you're looking. CTA fades in at 0.92.</div>
+    </div>
+  </div>
+
+  <div class="trigger-row">
+    <span class="trigger-pill tp-scroll">ScrollTrigger scrub: 1.5</span>
+    <span class="trigger-pill tp-mouse">GSAP quickTo ±12px</span>
+    <span class="trigger-pill tp-scroll">pin: true, 820vh</span>
+  </div>
+  <div class="score-row">
+    <div class="score"><div class="score-n">9</div><div class="score-l">WOW</div></div>
+    <div class="divider"></div>
+    <div class="score"><div class="score-n">8</div><div class="score-l">COMPLEXITY</div></div>
+    <div class="divider"></div>
+    <div class="score"><div class="score-n">CSS+GSAP</div><div class="score-l">TECH</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ EDITORIAL BREAK -->
+<div class="sec-block">
+  <div class="sec-title">02 — EditorialBreak <span class="existing-badge">ENHANCE</span></div>
+  <div class="sec-emotion">EMOTION TARGET → "Wait. This is my life they're talking about."</div>
+
+  <div class="layer-grid">
+    <div class="layer-card">
+      <div class="lc-z">Z −180 · BACKGROUND</div>
+      <div class="lc-name">Car road video</div>
+      <div class="lc-desc">Scale 1.12→1.0 as section scrolls into view (already zoomed, zooms out = world expanding). Parallax speed 0.15x (existing, keep).</div>
+    </div>
+    <div class="layer-card">
+      <div class="lc-z">Z −40 · ATMOSPHERE</div>
+      <div class="lc-name">Grain + overlay</div>
+      <div class="lc-desc">Grain at 0.10 (existing). <span class="new-badge">NEW</span>: overlay gradient shifts from bottom-up (dramatic) to side-vignette as section is in view.</div>
+    </div>
+    <div class="layer-card">
+      <div class="lc-z">Z +60 · FOREGROUND</div>
+      <div class="lc-name">Headline text</div>
+      <div class="lc-desc">Each line enters from Y+40 with 80ms stagger. The divider rule draws right→left. Footnote fades last. <span class="new-badge">NEW: line stagger</span></div>
+    </div>
+  </div>
+
+  <div class="tech-line"><span>Section enter transition</span><span class="tech-tag">scale 0.97→1.0 + opacity 0→1 over 60px scroll</span></div>
+  <div class="tech-line"><span>Video kenburns</span><span class="tech-tag">GSAP ScrollTrigger, scrub: 1, scale 1.12→1.0</span></div>
+  <div class="tech-line"><span>Text line stagger</span><span class="tech-tag">GSAP from(), stagger 80ms, onEnter once</span></div>
+  <div class="tech-line"><span>Rule draw</span><span class="tech-tag">scaleX 0→1, transform-origin: right</span></div>
+
+  <div class="score-row" style="margin-top:12px">
+    <div class="score"><div class="score-n">7</div><div class="score-l">WOW</div></div>
+    <div class="divider"></div>
+    <div class="score"><div class="score-n">4</div><div class="score-l">COMPLEXITY</div></div>
+    <div class="divider"></div>
+    <div class="score"><div class="score-n">GSAP+CSS</div><div class="score-l">TECH</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ STATS -->
+<div class="sec-block">
+  <div class="sec-title">03 — StatsStrip <span class="existing-badge">ENHANCE</span></div>
+  <div class="sec-emotion">EMOTION TARGET → "The scale is real. This isn't small."</div>
+
+  <div class="layer-grid" style="grid-template-columns: 1fr 1fr;">
+    <div class="layer-card">
+      <div class="lc-z">Z +20 · FOREGROUND</div>
+      <div class="lc-name">Stat numbers</div>
+      <div class="lc-desc">Staggered entrance: each stat starts at Y+30, opacity 0, Z−20. Enters sequentially with 120ms offset. Count-up starts on enter (existing).</div>
+    </div>
+    <div class="layer-card">
+      <div class="lc-z">Z 0 · WORLD PLANE</div>
+      <div class="lc-name">Gold rule + glow</div>
+      <div class="lc-desc"><span class="new-badge">NEW</span> A single 1px gold horizontal rule draws left→right as the section enters — like a GPS trace being drawn. Glow filter on the leading edge.</div>
+    </div>
+  </div>
+
+  <div class="tech-line"><span>Stat entrance stagger</span><span class="tech-tag">GSAP fromTo, stagger: 0.12, onEnter once</span></div>
+  <div class="tech-line"><span>Gold rule draw</span><span class="tech-tag">scaleX 0→1 via GSAP, transformOrigin: left, duration 1.2s</span></div>
+  <div class="tech-line"><span>Glow on leading edge</span><span class="tech-tag">CSS pseudo-element, box-shadow #D4C84A, moves with scaleX</span></div>
+
+  <div class="score-row" style="margin-top:12px">
+    <div class="score"><div class="score-n">6</div><div class="score-l">WOW</div></div>
+    <div class="divider"></div>
+    <div class="score"><div class="score-n">3</div><div class="score-l">COMPLEXITY</div></div>
+    <div class="divider"></div>
+    <div class="score"><div class="score-n">GSAP</div><div class="score-l">TECH</div></div>
+  </div>
+</div>
+
+<p style="margin-top:8px;font-size:13px;color:rgba(255,255,255,0.4);text-align:center">Does this look right for the first three sections? Next: DiarySection + RoadTypo + FeatureBento.</p>

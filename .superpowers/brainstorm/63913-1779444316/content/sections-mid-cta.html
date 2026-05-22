@@ -1,0 +1,287 @@
+<style>
+  .sec-block { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 18px; margin-bottom: 14px; }
+  .sec-block-gold { border-color: rgba(212,200,74,0.25); background: rgba(212,200,74,0.04); }
+  .sec-block-cream { border-color: rgba(237,233,223,0.2); background: rgba(237,233,223,0.04); }
+  .sec-title { font-size: 16px; font-weight: 700; color: white; margin-bottom: 3px; }
+  .sec-emotion { font-family: monospace; font-size: 10px; color: #D4C84A; letter-spacing: 0.1em; margin-bottom: 12px; }
+  .layer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .layer-grid-2 { grid-template-columns: 1fr 1fr; }
+  .layer-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 10px; }
+  .lc-z { font-family: monospace; font-size: 10px; color: rgba(255,255,255,0.35); margin-bottom: 4px; }
+  .lc-name { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.85); margin-bottom: 4px; }
+  .lc-desc { font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+  .new-badge { display: inline-block; font-family: monospace; font-size: 9px; padding: 1px 5px; border-radius: 3px; background: rgba(0,219,154,0.15); color: #00DB9A; margin-left: 4px; }
+  .tech-line { font-family: monospace; font-size: 11px; color: rgba(255,255,255,0.5); padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .tech-line:last-child { border-bottom: none; }
+  .tech-tag { font-size: 10px; padding: 2px 6px; border-radius: 3px; background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.4); flex-shrink: 0; }
+  .score-row { display: flex; gap: 12px; margin-top: 10px; }
+  .score { text-align: center; }
+  .score-n { font-size: 18px; font-weight: 800; color: #D4C84A; }
+  .score-l { font-family: monospace; font-size: 9px; color: rgba(255,255,255,0.3); }
+  .divider { width: 1px; background: rgba(255,255,255,0.07); }
+  .motion-vis { margin: 12px 0; padding: 12px; background: rgba(0,0,0,0.3); border-radius: 6px; border: 1px solid rgba(255,255,255,0.05); }
+  .mv-label { font-family: monospace; font-size: 10px; color: rgba(255,255,255,0.3); margin-bottom: 8px; }
+  .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { font-family: monospace; font-size: 10px; padding: 3px 8px; border-radius: 10px; }
+  .chip-gold { background: rgba(212,200,74,0.12); color: #D4C84A; }
+  .chip-teal { background: rgba(0,219,154,0.1); color: #00DB9A; }
+  .chip-dim { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.45); }
+  /* Phone 3D mockup illustration */
+  .phone-3d-demo { width: 100%; height: 120px; display: flex; align-items: center; justify-content: center; position: relative; perspective: 400px; }
+  .phone-face { width: 60px; height: 100px; background: rgba(13,17,23,0.9); border: 1px solid rgba(255,79,44,0.4); border-radius: 8px; transform: rotateY(12deg) rotateX(-4deg); box-shadow: 0 0 20px rgba(255,79,44,0.15), 4px 4px 16px rgba(0,0,0,0.5); position: relative; }
+  .phone-screen-mini { position: absolute; inset: 4px; background: #0f1a2b; border-radius: 5px; overflow: hidden; }
+  .phone-gps { width: 6px; height: 6px; background: #FF4F2C; border-radius: 50%; position: absolute; top: 35px; left: 28px; box-shadow: 0 0 8px #FF4F2C; animation: gpsPulse 2s infinite; }
+  @keyframes gpsPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.5)} }
+  .chip-float { position: absolute; font-family: monospace; font-size: 9px; background: rgba(13,17,23,0.85); border: 1px solid rgba(212,200,74,0.3); border-radius: 4px; padding: 3px 6px; color: rgba(255,255,255,0.7); white-space: nowrap; }
+  /* Feature row illustration */
+  .feat-row-demo { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .feat-n-ghost { font-size: 32px; font-weight: 900; color: rgba(255,255,255,0.06); font-family: monospace; line-height: 1; }
+  .feat-content { flex: 1; }
+  .feat-name-demo { font-size: 14px; font-weight: 700; color: white; }
+  .feat-img-demo { width: 60px; height: 45px; background: rgba(255,255,255,0.06); border-radius: 4px; border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 10px; color: rgba(255,255,255,0.2); font-family: monospace; transition: transform 0.3s; }
+  .feat-img-demo:hover { transform: perspective(200px) rotateX(5deg) rotateY(-8deg) scale(1.05); }
+</style>
+
+<h2>Sections 4–9: Exploration → Final CTA</h2>
+<p class="subtitle">The world deepens. Memory anchors identity. The CTA lands like a door opening.</p>
+
+<!-- ═══════════════════════ DIARY -->
+<div class="sec-block sec-block-gold">
+  <div class="sec-title">04 — DiarySection <span style="font-family:monospace;font-size:9px;padding:1px 5px;border-radius:3px;background:rgba(212,200,74,0.15);color:#D4C84A;margin-left:6px">PIN 150vh</span></div>
+  <div class="sec-emotion">EMOTION TARGET → "This is already happening. My journeys are already being kept."</div>
+
+  <div class="phone-3d-demo">
+    <div style="position:relative">
+      <div class="phone-face">
+        <div class="phone-screen-mini"><div class="phone-gps"></div></div>
+      </div>
+      <div class="chip-float" style="top:-10px;left:-90px;transform:rotateX(-4deg)">APR 14 · Coorg Circuit</div>
+      <div class="chip-float" style="top:20px;right:-100px;transform:rotateX(-2deg)">847 km · personal best</div>
+      <div class="chip-float" style="bottom:-5px;left:-80px;transform:rotateX(3deg)">First explored road ↗</div>
+    </div>
+  </div>
+
+  <div class="layer-grid">
+    <div class="layer-card">
+      <div class="lc-z">Z −80 · ATMOSPHERE</div>
+      <div class="lc-name">Background glow</div>
+      <div class="lc-desc">Radial glow expands from 30% to 60% radius as scroll progresses through pin. Opacity 0→0.6. Feels like the map lighting up beneath you.</div>
+    </div>
+    <div class="layer-card">
+      <div class="lc-z">Z +60 · FOREGROUND</div>
+      <div class="lc-name">Phone mockup</div>
+      <div class="lc-desc">Enters Y+80→0, <code>rotateY(8deg)→0deg</code> as pin progresses 0→0.4. At rest: subtle float (existing phoneFloat). Z-depth makes it feel held.</div>
+    </div>
+    <div class="layer-card">
+      <div class="lc-z">Z +20 / +40 / +60</div>
+      <div class="lc-name">Memory chips</div>
+      <div class="lc-desc"><span class="new-badge">NEW</span> Each chip at unique Z. chip-tl: Z+20, chip-tr: Z+40, chip-bl: Z+60. Stagger 0.15s apart, each from its off-screen corner. Genuine depth stack.</div>
+    </div>
+  </div>
+
+  <div class="tech-line"><span>Pin setup</span><span class="tech-tag">ScrollTrigger pin:true, scrub:1.2, end: "+=150vh"</span></div>
+  <div class="tech-line"><span>Phone entrance</span><span class="tech-tag">gsap.fromTo, Y:80→0, rotateY:8→0, progress 0→0.4</span></div>
+  <div class="tech-line"><span>Chip Z-stack</span><span class="tech-tag">CSS translateZ on each chip class, stagger 0.15s</span></div>
+  <div class="tech-line"><span>Glow expand</span><span class="tech-tag">GSAP scrub on radial-gradient size via CSS var --glow-r</span></div>
+
+  <div class="score-row">
+    <div class="score"><div class="score-n">8</div><div class="score-l">WOW</div></div>
+    <div class="divider"></div>
+    <div class="score"><div class="score-n">6</div><div class="score-l">COMPLEXITY</div></div>
+    <div class="divider"></div>
+    <div class="score"><div class="score-n">GSAP+CSS3D</div><div class="score-l">TECH</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ ROAD TYPO -->
+<div class="sec-block">
+  <div class="sec-title">05 — RoadTypoSection <span style="font-family:monospace;font-size:9px;padding:1px 5px;border-radius:3px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.4);margin-left:6px">ENHANCE</span></div>
+  <div class="sec-emotion">EMOTION TARGET → "This is personal. This is my story being described."</div>
+
+  <div class="layer-grid layer-grid-2">
+    <div class="layer-card">
+      <div class="lc-z">Z −180 · BACKGROUND</div>
+      <div class="lc-name">Road typo video</div>
+      <div class="lc-desc">Scale 1.12→1.0 kenburns (same language as EditorialBreak for consistency). Parallax 0.18x (existing). Brightness 0.7→0.55 on scroll-through for deeper contrast.</div>
+    </div>
+    <div class="layer-card">
+      <div class="lc-z">Z +60 · FOREGROUND</div>
+      <div class="lc-name">Headline words</div>
+      <div class="lc-desc"><span class="new-badge">NEW</span> Word-split. "Your" "world." each enter Y+20→0 with 40ms stagger. "Your" "story." second line — 80ms delay after first line settles. Accent words get gold color on enter, not before.</div>
+    </div>
+  </div>
+
+  <div class="tech-line"><span>Word split</span><span class="tech-tag">Manual span wrap per word in JSX (no SplitText dep)</span></div>
+  <div class="tech-line"><span>Word stagger</span><span class="tech-tag">GSAP fromTo, stagger: 0.04, delay per line</span></div>
+  <div class="tech-line"><span>Gold reveal</span><span class="tech-tag">color: transparent → #D4C84A on enter, not initial</span></div>
+  <div class="tech-line"><span>Video kenburns</span><span class="tech-tag">ScrollTrigger scrub, scale 1.12→1.0 on scroll-through</span></div>
+
+  <div class="score-row">
+    <div class="score"><div class="score-n">7</div><div class="score-l">WOW</div></div>
+    <div class="divider"></div>
+    <div class="score"><div class="score-n">4</div><div class="score-l">COMPLEXITY</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ FEATURE BENTO -->
+<div class="sec-block">
+  <div class="sec-title">06 — FeatureBento <span style="font-family:monospace;font-size:9px;padding:1px 5px;border-radius:3px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.4);margin-left:6px">ENHANCE</span></div>
+  <div class="sec-emotion">EMOTION TARGET → "The product is real. I can see exactly what I'm getting."</div>
+
+  <div class="motion-vis">
+    <div class="mv-label">ALTERNATING ROW ENTRANCE (hover any image below)</div>
+    <div class="feat-row-demo">
+      <span class="feat-n-ghost">01</span>
+      <div class="feat-content"><div class="feat-name-demo">Journeys</div><div style="font-size:11px;color:rgba(255,255,255,0.4);font-family:monospace">← slides from left</div></div>
+      <div class="feat-img-demo">img →</div>
+    </div>
+    <div class="feat-row-demo">
+      <span class="feat-n-ghost">02</span>
+      <div class="feat-content"><div class="feat-name-demo">Exploration</div><div style="font-size:11px;color:rgba(255,255,255,0.4);font-family:monospace">→ slides from right</div></div>
+      <div class="feat-img-demo">← img</div>
+    </div>
+    <div class="feat-row-demo">
+      <span class="feat-n-ghost">03</span>
+      <div class="feat-content"><div class="feat-name-demo">Memories</div><div style="font-size:11px;color:rgba(255,255,255,0.4);font-family:monospace">← slides from left</div></div>
+      <div style="width:60px;height:45px;display:flex;align-items:center;justify-content:center;font-size:24px;color:rgba(255,255,255,0.3)">∞</div>
+    </div>
+  </div>
+
+  <div class="layer-grid">
+    <div class="layer-card">
+      <div class="lc-z">Z −20 · BACKGROUND</div>
+      <div class="lc-name">Ghost row numbers</div>
+      <div class="lc-desc">01/02/03 at 4vw, opacity 0.05. Parallax at 0.30x — moves slower than content. Creates depth between number and row text.</div>
+    </div>
+    <div class="layer-card">
+      <div class="lc-z">Z 0 · WORLD</div>
+      <div class="lc-name">Row content</div>
+      <div class="lc-desc">Alternating X-slide: odd rows enter X−60→0, even rows X+60→0. Opacity 0→1. Each row triggers when top hits 75% viewport.</div>
+    </div>
+    <div class="layer-card">
+      <div class="lc-z">Z +20 · FOREGROUND</div>
+      <div class="lc-name">Feature images</div>
+      <div class="lc-desc"><span class="new-badge">NEW</span> Image moves at 0.85x speed of frame (inner Y parallax = depth). On hover: CSS 3D tilt <code>rotateX(±5deg) rotateY(±8deg)</code> tracked to cursor within frame.</div>
+    </div>
+  </div>
+
+  <div class="tech-line"><span>Row entrance</span><span class="tech-tag">GSAP fromTo, x: ±60→0, stagger per row, start: "top 75%"</span></div>
+  <div class="tech-line"><span>Image tilt hover</span><span class="tech-tag">mousemove on .bf-img-frame → rotateX/Y via GSAP quickTo</span></div>
+  <div class="tech-line"><span>Ghost number parallax</span><span class="tech-tag">useParallax(0.30) on each .bf-n</span></div>
+  <div class="tech-line"><span>Image inner parallax</span><span class="tech-tag">useParallax(−0.08) on .bf-img (image lags behind frame)</span></div>
+
+  <div class="score-row">
+    <div class="score"><div class="score-n">7</div><div class="score-l">WOW</div></div>
+    <div class="divider"></div>
+    <div class="score"><div class="score-n">5</div><div class="score-l">COMPLEXITY</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ HOW IT WORKS -->
+<div class="sec-block sec-block-cream">
+  <div class="sec-title">07 — HowItWorks <span style="font-family:monospace;font-size:9px;padding:1px 5px;border-radius:3px;background:rgba(237,233,223,0.1);color:rgba(237,233,223,0.6);margin-left:6px">ENHANCE · LIGHT SECTION</span></div>
+  <div class="sec-emotion">EMOTION TARGET → "It's simple. Effortless. I can picture doing this."</div>
+
+  <div class="layer-grid">
+    <div class="layer-card" style="border-color:rgba(237,233,223,0.1)">
+      <div class="lc-z">STEP 01 · Ride.</div>
+      <div class="lc-name">X−80→0</div>
+      <div class="lc-desc">Slides from left. Step number appears first (opacity 0.06→0.12), content fades in over it 100ms later. Ghost number briefly visible before content arrives.</div>
+    </div>
+    <div class="layer-card" style="border-color:rgba(237,233,223,0.1)">
+      <div class="lc-z">STEP 02 · Discover.</div>
+      <div class="lc-name">Y+30→0</div>
+      <div class="lc-desc">Enters from below. 120ms after Step 01 settles. The tag line fades in 80ms after step title.</div>
+    </div>
+    <div class="layer-card" style="border-color:rgba(237,233,223,0.1)">
+      <div class="lc-z">STEP 03 · Relive.</div>
+      <div class="lc-name">X+80→0</div>
+      <div class="lc-desc">Slides from right. Ride log lines appear one-by-one: 100ms stagger, like a terminal printing. Pulse row glows last. <span class="new-badge">NEW: line-by-line print</span></div>
+    </div>
+  </div>
+
+  <div class="tech-line"><span>Step entrance stagger</span><span class="tech-tag">GSAP fromTo, 3 targets, stagger: 0.15, onEnter once</span></div>
+  <div class="tech-line"><span>Ghost numbers</span><span class="tech-tag">opacity: 0.06 initial, 0.12 after content settles</span></div>
+  <div class="tech-line"><span>Ride log print</span><span class="tech-tag">GSAP stagger on .hiw-rl-row, delay after step-03 enters</span></div>
+  <div class="tech-line"><span>Connector line</span><span class="tech-tag">scaleY 0→1 on .hiw-steps::before pseudo, transformOrigin: top</span></div>
+
+  <div class="score-row">
+    <div class="score"><div class="score-n">6</div><div class="score-l">WOW</div></div>
+    <div class="divider"></div>
+    <div class="score"><div class="score-n">4</div><div class="score-l">COMPLEXITY</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MARQUEE -->
+<div class="sec-block">
+  <div class="sec-title">08 — Marquee <span style="font-family:monospace;font-size:9px;padding:1px 5px;border-radius:3px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.4);margin-left:6px">ENHANCE</span></div>
+  <div class="sec-emotion">EMOTION TARGET → "This is a movement. Other people are already doing this."</div>
+
+  <div class="motion-vis" style="perspective:600px;overflow:hidden;height:50px;display:flex;align-items:center">
+    <div style="transform:rotateX(-4deg);font-size:22px;font-weight:700;white-space:nowrap;letter-spacing:0.02em;color:white;animation:marqueeScroll 8s linear infinite">
+      Claim&nbsp;·&nbsp;<span style="color:#D4C84A">Track</span>&nbsp;·&nbsp;Own It&nbsp;·&nbsp;Every Road&nbsp;·&nbsp;Claim&nbsp;·&nbsp;<span style="color:#D4C84A">Track</span>&nbsp;·&nbsp;Own It&nbsp;·&nbsp;Every Road&nbsp;·&nbsp;
+    </div>
+  </div>
+  <p style="font-size:11px;font-family:monospace;color:rgba(255,255,255,0.3);margin-top:6px">↑ Live preview: rotateX(−4deg) gives the "stage sign" depth feel</p>
+
+  <div class="chip-row" style="margin:12px 0">
+    <span class="chip chip-gold">rotateX(−4deg) on track</span>
+    <span class="chip chip-gold">perspective: 800px on wrap</span>
+    <span class="chip chip-teal">speed ramp on enter</span>
+    <span class="chip chip-dim">separator dots pulse</span>
+    <span class="chip chip-dim">section slides up Y+20</span>
+  </div>
+
+  <div class="tech-line"><span>CSS 3D tilt</span><span class="tech-tag">perspective: 800px on .marquee-wrap, rotateX(−4deg) on .marquee-track</span></div>
+  <div class="tech-line"><span>Speed ramp</span><span class="tech-tag">JS toggles .is-fast class on enter → animation-duration: 12s→7s</span></div>
+  <div class="tech-line"><span>Separator pulse</span><span class="tech-tag">CSS @keyframes glow on .marquee-sep, stagger via nth-child</span></div>
+
+  <div class="score-row">
+    <div class="score"><div class="score-n">7</div><div class="score-l">WOW</div></div>
+    <div class="divider"></div>
+    <div class="score"><div class="score-n">2</div><div class="score-l">COMPLEXITY</div></div>
+    <div class="divider"></div>
+    <div class="score"><div class="score-n">CSS ONLY</div><div class="score-l">TECH</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ WAITLIST CTA -->
+<div class="sec-block sec-block-gold">
+  <div class="sec-title">09 — WaitlistSection <span style="font-family:monospace;font-size:9px;padding:1px 5px;border-radius:3px;background:rgba(212,200,74,0.15);color:#D4C84A;margin-left:6px">FINAL CTA</span></div>
+  <div class="sec-emotion">EMOTION TARGET → "This is the door. I need to walk through it right now."</div>
+
+  <div class="layer-grid layer-grid-2">
+    <div class="layer-card">
+      <div class="lc-z">Z −80 · ATMOSPHERE</div>
+      <div class="lc-name">Radial glow</div>
+      <div class="lc-desc"><span class="new-badge">NEW</span> On section enter: radial-gradient from center expands. Opacity 0→0.7, radius 20%→55%. Color <code>rgba(212,200,74,0.08)</code>. Feels like a light switching on behind the text.</div>
+    </div>
+    <div class="layer-card">
+      <div class="lc-z">Z +60 · FOREGROUND</div>
+      <div class="lc-name">Headline + form</div>
+      <div class="lc-desc">Words stagger in Y+20→0 at 40ms/word. Form slides up 200ms after last word settles. Perks stagger 60ms each with arrow sliding from X−15. Input border draws clockwise on focus.</div>
+    </div>
+  </div>
+
+  <div class="tech-line"><span>Word stagger</span><span class="tech-tag">GSAP stagger: 0.04 on .wl2-h word spans, onEnter once</span></div>
+  <div class="tech-line"><span>Glow expand</span><span class="tech-tag">GSAP fromTo on --glow-r CSS var, ease: power2.out</span></div>
+  <div class="tech-line"><span>Form entrance</span><span class="tech-tag">GSAP fromTo, y: 30→0, delay: after headline complete</span></div>
+  <div class="tech-line"><span>Perk stagger</span><span class="tech-tag">GSAP stagger: 0.06 on .wl2-perk, x: −15→0</span></div>
+  <div class="tech-line"><span>Input focus border</span><span class="tech-tag">CSS clip-path border animation, clockwise 0.4s on :focus-within</span></div>
+  <div class="tech-line"><span>Success "You're in."</span><span class="tech-tag">GSAP from scale:0.85 + opacity:0, with radial burst keyframe</span></div>
+
+  <div class="score-row">
+    <div class="score"><div class="score-n">8</div><div class="score-l">WOW</div></div>
+    <div class="divider"></div>
+    <div class="score"><div class="score-n">5</div><div class="score-l">COMPLEXITY</div></div>
+  </div>
+</div>
+
+<div style="margin-top:16px;padding:14px;background:rgba(212,200,74,0.06);border:1px solid rgba(212,200,74,0.2);border-radius:8px">
+  <div style="font-family:monospace;font-size:10px;color:#D4C84A;margin-bottom:6px">FULL PAGE SUMMARY</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+    <div style="text-align:center"><div style="font-size:20px;font-weight:800;color:white">2</div><div style="font-family:monospace;font-size:9px;color:rgba(255,255,255,0.35)">PINNED SECTIONS</div></div>
+    <div style="text-align:center"><div style="font-size:20px;font-weight:800;color:white">7</div><div style="font-family:monospace;font-size:9px;color:rgba(255,255,255,0.35)">PARALLAX LAYERS</div></div>
+    <div style="text-align:center"><div style="font-size:20px;font-weight:800;color:white">0</div><div style="font-family:monospace;font-size:9px;color:rgba(255,255,255,0.35)">NEW WEBGL</div></div>
+  </div>
+</div>
