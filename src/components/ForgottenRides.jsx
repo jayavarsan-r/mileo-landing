@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 
 const FREQUENCY = [
-  { id: 'casual',  label: 'Occasionally',  sub: 'weekends / leisure',    kmPerMonth: 70  },
-  { id: 'regular', label: 'Regularly',      sub: '2–3 times a week',      kmPerMonth: 260 },
+  { id: 'casual',  label: 'Occasionally',    sub: 'weekends / leisure',  kmPerMonth: 70  },
+  { id: 'regular', label: 'Regularly',        sub: '2–3× a week',         kmPerMonth: 260 },
   { id: 'daily',   label: 'Every single day', sub: 'riding is life',      kmPerMonth: 580 },
 ]
 
@@ -12,7 +12,7 @@ const DURATION = [
   { id: 'long', label: '5+ years',  years: 7.5 },
 ]
 
-function useCountUp(target, ms = 1600) {
+function useCountUp(target, ms = 1500) {
   const [val, setVal] = useState(0)
   const raf = useRef(null)
   useEffect(() => {
@@ -44,75 +44,62 @@ export default function ForgottenRides() {
 
   return (
     <section className="fr-wrap">
-      <div className="fr-inner">
+      <div className="fr-top" data-animate>
+        <p className="fr-pre-label">How much of your riding history is</p>
+        <h2 className="fr-h">
+          <span className="fr-h-outline">Already</span>
+          <span className="fr-h-solid">gone?</span>
+        </h2>
+        <p className="fr-sub">
+          Every road, every route — most riders remember less than 10% of the roads they've ever crossed.
+        </p>
+      </div>
 
-        {/* ── Left ── */}
-        <div className="fr-left" data-animate>
-          <p className="fr-eyebrow">Think about this</p>
-          <h2 className="fr-h">
-            How much of your<br/>riding history is<br/>
-            <span className="fr-acc">already gone?</span>
-          </h2>
-          <p className="fr-sub">
-            Every road, every route, every moment — most riders remember less than 10% of the roads they've ever crossed.
-          </p>
-
-          {hasResult && (
-            <div className="fr-verdict" key={`${freq.id}-${dur.id}`}>
-              <div className="fr-verdict-row">
-                <span className="fr-verdict-num">{km.toLocaleString()}</span>
-                <span className="fr-verdict-unit">km<br/>forgotten</span>
-              </div>
-              <p className="fr-verdict-rides">
-                That's roughly <strong>{rides} rides</strong> lost to memory.
-              </p>
-              <p className="fr-verdict-close">
-                Mileo would have saved every single one.
-              </p>
-            </div>
-          )}
+      <div className="fr-questions" data-animate data-delay="1">
+        <div className="fr-row">
+          <span className="fr-q-label">How often do you ride?</span>
+          <div className="fr-chips">
+            {FREQUENCY.map(f => (
+              <button
+                key={f.id}
+                className={`fr-chip${freq?.id === f.id ? ' fr-chip-on' : ''}`}
+                onClick={() => setFreq(f)}
+              >
+                {f.label}
+                <span className="fr-chip-sub">{f.sub}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* ── Right: quiz ── */}
-        <div className="fr-quiz" data-animate data-delay="1">
-          <div className="fr-step">
-            <p className="fr-step-q">How often do you ride?</p>
-            <div className="fr-opts">
-              {FREQUENCY.map(f => (
-                <button
-                  key={f.id}
-                  className={`fr-opt${freq?.id === f.id ? ' fr-opt-on' : ''}`}
-                  onClick={() => setFreq(f)}
-                >
-                  <span className="fr-opt-label">{f.label}</span>
-                  <span className="fr-opt-sub">{f.sub}</span>
-                </button>
-              ))}
-            </div>
+        <div className="fr-row">
+          <span className="fr-q-label">How long have you been riding?</span>
+          <div className="fr-chips">
+            {DURATION.map(d => (
+              <button
+                key={d.id}
+                className={`fr-chip${dur?.id === d.id ? ' fr-chip-on' : ''}`}
+                onClick={() => setDur(d)}
+              >
+                {d.label}
+              </button>
+            ))}
           </div>
-
-          <div className="fr-step">
-            <p className="fr-step-q">How long have you been riding?</p>
-            <div className="fr-opts fr-opts-row">
-              {DURATION.map(d => (
-                <button
-                  key={d.id}
-                  className={`fr-opt${dur?.id === d.id ? ' fr-opt-on' : ''}`}
-                  onClick={() => setDur(d)}
-                >
-                  <span className="fr-opt-label">{d.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {!hasResult && (
-            <p className="fr-cue">
-              {!freq ? 'Pick your riding frequency above' : "Now pick how long you've been riding"}
-            </p>
-          )}
         </div>
+      </div>
 
+      <div className={`fr-result${hasResult ? ' fr-result-on' : ''}`} data-animate data-delay="2">
+        <div className="fr-result-divider" />
+        <div className="fr-result-body">
+          <div className="fr-num-block">
+            <span className="fr-big-num">{km.toLocaleString()}</span>
+            <span className="fr-unit">km forgotten</span>
+          </div>
+          <div className="fr-result-copy">
+            <p className="fr-rides">~<strong>{rides} rides</strong> lost to memory.</p>
+            <p className="fr-pitch">Mileo would have saved every single one.</p>
+          </div>
+        </div>
       </div>
     </section>
   )
