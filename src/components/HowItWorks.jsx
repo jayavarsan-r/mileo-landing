@@ -15,8 +15,14 @@ const STEPS = [
     n: '03',
     title: 'Remember.',
     tag: 'Forever archived · Auto-built',
-    body: 'Scroll back through every ride you\'ve ever taken. Every road, every territory, every place — all of it permanently in your travel diary.',
+    body: null,
   },
+]
+
+const RIDE_LOG = [
+  { year: '2022', route: 'Coorg Circuit',  km: '247 km',  when: 'APR 14 · 6:43 AM' },
+  { year: '2023', route: 'Nandi Hills',    km: '98 km',   when: 'JAN 07 · 5:12 AM' },
+  { year: '——',   route: 'Your next ride', km: '—',       when: 'waiting',           pulse: true },
 ]
 
 export default function HowItWorks() {
@@ -35,7 +41,23 @@ export default function HowItWorks() {
             <h3 className="hiw-step-title">{s.title}</h3>
             <div className="hiw-step-right">
               <span className="hiw-tag">{s.tag}</span>
-              <p className="hiw-body">{s.body}</p>
+              {s.body
+                ? <p className="hiw-body">{s.body}</p>
+                : (
+                  <div className="hiw-ridelog">
+                    {RIDE_LOG.map(r => (
+                      <div key={r.route} className={`hiw-rl-row${r.pulse ? ' hiw-rl-pulse' : ''}`}>
+                        <span className="hiw-rl-year">{r.year}</span>
+                        <div className="hiw-rl-main">
+                          <span className="hiw-rl-route">{r.route}</span>
+                          <span className="hiw-rl-when">{r.when}</span>
+                        </div>
+                        <span className="hiw-rl-km">{r.km}</span>
+                      </div>
+                    ))}
+                  </div>
+                )
+              }
             </div>
           </div>
         ))}

@@ -124,7 +124,7 @@ export default function ScrollVideoHero({ onCTAClick }) {
           style={{ opacity: b1o, transform: `translateY(-50%) translateX(${b1x}px)`, willChange: 'transform,opacity' }}>
           <span className="cine-big-num">847</span>
           <span className="cine-unit-acc">KM DOCUMENTED</span>
-          <span className="cine-unit-dim">ACROSS 23 RIDES · WORLDWIDE</span>
+          <span className="cine-unit-dim">ACROSS 23 RIDES · OVER 3 YEARS</span>
         </div>
 
         {/* ════════ BEAT 2 — ROADS + TERRITORIES ════════ */}

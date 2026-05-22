@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Navbar from '../components/Navbar'
 import ScrollVideoHero from '../components/ScrollVideoHero'
 import EditorialBreak from '../components/EditorialBreak'
@@ -9,6 +9,7 @@ import FeatureBento from '../components/FeatureBento'
 import HowItWorks from '../components/HowItWorks'
 import Marquee from '../components/Marquee'
 import WaitlistSection from '../components/WaitlistSection'
+import WaitlistModal from '../components/WaitlistModal'
 import Footer from '../components/Footer'
 
 function useScrollReveal() {
@@ -26,13 +27,16 @@ function useScrollReveal() {
 
 export default function LandingPage() {
   useScrollReveal()
-  const scrollToWaitlist = () => document.getElementById('waitlist')?.scrollIntoView({ behavior: 'smooth' })
+  const [showModal, setShowModal] = useState(false)
+
+  const openModal  = () => setShowModal(true)
+  const closeModal = () => setShowModal(false)
 
   return (
     <>
-      <Navbar onWaitlistClick={scrollToWaitlist} />
+      <Navbar onWaitlistClick={openModal} />
       <main>
-        <ScrollVideoHero onCTAClick={scrollToWaitlist} />
+        <ScrollVideoHero onCTAClick={openModal} />
         <EditorialBreak />
         <div data-section-enter><StatsStrip /></div>
         <div data-section-enter><DiarySection /></div>
@@ -43,6 +47,7 @@ export default function LandingPage() {
         <div data-section-enter><WaitlistSection /></div>
       </main>
       <Footer />
+      {showModal && <WaitlistModal onClose={closeModal} />}
     </>
   )
 }
